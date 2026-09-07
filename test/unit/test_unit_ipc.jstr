@@ -1,0 +1,149 @@
+###############################################################################
+# test/unit/test_unit_ipc.jstr — IPC Subsystem Unit Tests
+#
+# Tests: message passing, buffers, blocking, boundaries
+# --- Footprint Budget ---
+# Type: unit test
+# Worst-case stack: 2048 bytes
+# Deterministic: yes
+# Denominator mapping: #7 Origin Vault, #8 Drift Detection
+###############################################################################
+
+###############################################################################
+# test_ipc_buffer_alloc_free — Buffer lifecycle
+###############################################################################
+
+test_ipc_buffer_alloc_free:
+    a buf
+    call ipc_alloc_buffer 1
+    store it into buf
+    call test_assert_not_null buf "ipc_alloc_buffer returned null"
+    if not equal it TEST_PASS
+        return it
+    end
+    call ipc_free_buffer buf
+    return TEST_PASS
+
+###############################################################################
+# test_ipc_send_receive — Basic message round-trip
+###############################################################################
+
+test_ipc_send_receive:
+    a buf
+    a msg 12
+    a received 12
+    a result
+
+    call ipc_alloc_buffer 1
+    store it into buf
+    call test_assert_not_null buf "ipc buffer for send/recv"
+    if not equal it TEST_PASS
+        return it
+    end
+
+    # Prepare message: "HELLO"
+    store 72 into msg at 0   # 'H'
+    store 69 into msg at 1   # 'E'
+    store 76 into msg at 2   # 'L'
+    store 76 into msg at 3   # 'L'
+    store 79 into msg at 4   # 'O'
+    store 0 into msg at 5
+
+    # Send to self (simplified: direct copy for unit test)
+    call ipc_send 0 msg 6
+    store it into result
+    call test_assert_equal 0 result "ipc_send failed"
+    if not equal it TEST_PASS
+        call ipc_free_buffer buf
+        return it
+    end
+
+    call ipc_receive received 12
+    store it into result
+    call test_assert_equal 6 result "ipc_receive wrong size"
+    if not equal it TEST_PASS
+        call ipc_free_buffer buf
+        return it
+    end
+
+    load received at 0
+    call test_assert_equal 72 it "ipc message corruption"
+    store it into it
+    call ipc_free_buffer buf
+    return it
+
+###############################################################################
+# test_ipc_message_size_boundary — Exact, over, and under size limits
+###############################################################################
+
+test_ipc_message_size_boundary:
+    a small_msg 4
+    a large_msg 52
+    a buf
+    a result
+
+    # Test 1: Small message (4 bytes)
+    call ipc_alloc_buffer 1
+    store it into buf
+    store 65 into small_msg at 0
+    call ipc_send 0 small_msg 4
+    store it into result
+    call test_assert_equal 0 result "small message send failed"
+    if not equal it TEST_PASS
+        call ipc_free_buffer buf
+        return it
+    end
+    call ipc_free_buffer buf
+
+    # Test 2: Large message (48 bytes, at boundary)
+    call ipc_alloc_buffer 1
+    store it into buf
+    store 66 into large_msg at 0
+    call ipc_send 0 large_msg 48
+    store it into result
+    call test_assert_equal 0 result "large message send failed"
+    call ipc_free_buffer buf
+    return it
+
+###############################################################################
+# test_ipc_buffer_exhaustion — Allocate all IPC buffers
+###############################################################################
+
+test_ipc_buffer_exhaustion:
+    a bufs 16
+    a i
+    a count
+    store 0 into count
+    store 0 into i
+test_ipc_exhaust_loop:
+    if greater_or_equal i 16
+        jump test_ipc_exhaust_done
+    end
+    call ipc_alloc_buffer 1
+    store it into bufs at i
+    if equal it 0
+        jump test_ipc_exhaust_done
+    end
+    add count 1
+    store it into count
+    add i 1
+    store it into i
+    jump test_ipc_exhaust_loop
+test_ipc_exhaust_done:
+    print "[TEST] IPC buffers allocated: "
+    load count
+    call serial_print_dec
+    print ""
+    # Free all
+    store 0 into i
+test_ipc_free_loop:
+    if greater_or_equal i count
+        jump test_ipc_exhaust_pass
+    end
+    load bufs at i
+    call ipc_free_buffer it
+    add i 1
+    store it into i
+    jump test_ipc_free_loop
+test_ipc_exhaust_pass:
+    return TEST_PASS

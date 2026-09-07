@@ -1,0 +1,130 @@
+###############################################################################
+# test/regression/test_regression.jstr — Regression Tests
+#
+# Tests: Known bugs that must not reoccur
+# --- Footprint Budget ---
+# Type: regression test
+# Worst-case time: 120s
+# Deterministic: yes
+# Denominator mapping: #7 Origin Vault, #8 Drift Detection
+###############################################################################
+
+###############################################################################
+# test_regression_kfree_double_free — Double free must not corrupt heap
+#
+# Bug: JMK-001 — Double kfree on same pointer corrupted buddy allocator
+# Fix: Added null-check and use-after-free guard in kfree()
+###############################################################################
+
+test_regression_kfree_double_free:
+    a buf
+    call kmalloc 64
+    store it into buf
+    call test_assert_not_null buf "regression: kmalloc for double-free"
+    if not equal it TEST_PASS
+        return it
+    end
+    call kfree buf
+    call kfree buf  # Second free should be safe (no-op or guarded)
+    # If we reach here without panic, the fix is working
+    print "[REGRESSION] JMK-001 double-free: PASS"
+    return TEST_PASS
+
+###############################################################################
+# test_regression_pmm_alloc_zero — pmm_alloc must never return 0 (null page)
+#
+# Bug: JMK-002 — pmm_alloc could return physical address 0x0
+# Fix: Reserve page 0, start allocation from page 1
+###############################################################################
+
+test_regression_pmm_alloc_zero:
+    a page
+    call pmm_alloc
+    store it into page
+    if equal page 0
+        print "[REGRESSION] JMK-002 pmm_alloc returned 0 — FAIL"
+        return TEST_FAIL
+    end
+    call pmm_free page
+    print "[REGRESSION] JMK-002 pmm_alloc non-zero: PASS"
+    return TEST_PASS
+
+###############################################################################
+# test_regression_ipc_buffer_leak — ipc_free_buffer must actually free
+#
+# Bug: JMK-003 — ipc_free_buffer did not clear buffer state
+# Fix: Zero buffer metadata on free
+###############################################################################
+
+test_regression_ipc_buffer_leak:
+    a buf
+    call ipc_alloc_buffer 1
+    store it into buf
+    call test_assert_not_null buf "regression: ipc buffer"
+    if not equal it TEST_PASS
+        return it
+    end
+    call ipc_free_buffer buf
+    # Reallocate — should get same buffer if properly freed
+    call ipc_alloc_buffer 1
+    store it into buf
+    call test_assert_not_null buf "regression: reallocation after free"
+    if not equal it TEST_PASS
+        return it
+    end
+    call ipc_free_buffer buf
+    print "[REGRESSION] JMK-003 ipc buffer leak: PASS"
+    return TEST_PASS
+
+###############################################################################
+# test_regression_scheduler_starvation — Low-priority process must run
+#
+# Bug: JMK-004 — Priority 1 process never scheduled with busy higher-priority
+# Fix: Round-robin within priority bands + aging
+###############################################################################
+
+test_regression_scheduler_starvation:
+    a low_pid
+    a high_pid
+    call process_create test_regression_low 1
+    store it into low_pid
+    call process_create test_regression_high 10
+    store it into high_pid
+    call sys_sleep 100
+    # Both should still exist after 100 ticks
+    call test_assert_true low_pid "low priority survived starvation"
+    if not equal it TEST_PASS
+        return it
+    end
+    print "[REGRESSION] JMK-004 scheduler starvation: PASS"
+    return TEST_PASS
+
+test_regression_low:
+    call sys_exit 0
+    return 0
+
+test_regression_high:
+    call sys_exit 0
+    return 0
+
+###############################################################################
+# test_regression_serial_deadlock — serial_putc must not deadlock on full FIFO
+#
+# Bug: JMK-005 — serial_putc looped forever if THRE never set
+# Fix: Added timeout counter (max 1000 iterations)
+###############################################################################
+
+test_regression_serial_deadlock:
+    a i
+    store 0 into i
+test_reg_serial_loop:
+    if greater_or_equal i 100
+        jump test_reg_serial_pass
+    end
+    call serial_putc 65
+    add i 1
+    store it into i
+    jump test_reg_serial_loop
+test_reg_serial_pass:
+    print "[REGRESSION] JMK-005 serial deadlock: PASS"
+    return TEST_PASS

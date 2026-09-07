@@ -1,0 +1,167 @@
+###############################################################################
+# test/unit/test_unit_process.jstr — Process Scheduler Unit Tests
+#
+# Tests: PCB, scheduler, context switch, priorities
+# --- Footprint Budget ---
+# Type: unit test
+# Worst-case stack: 2048 bytes
+# Deterministic: yes
+# Denominator mapping: #2 Budget, #8 Drift Detection
+###############################################################################
+
+###############################################################################
+# test_process_create_destroy — Lifecycle of a single process
+###############################################################################
+
+test_process_create_destroy:
+    a pid
+    call process_create test_worker 5
+    store it into pid
+    call test_assert_true pid "process_create returned invalid PID"
+    if not equal it TEST_PASS
+        return it
+    end
+    call process_exit pid
+    return TEST_PASS
+
+test_worker:
+    call yield
+    call sys_exit 0
+    return 0
+
+###############################################################################
+# test_process_priority — Higher priority process runs first
+###############################################################################
+
+test_process_priority:
+    a low_pid
+    a high_pid
+    call process_create test_low_priority 1
+    store it into low_pid
+    call process_create test_high_priority 10
+    store it into high_pid
+    # Yield to let scheduler decide
+    call yield
+    # Both should exist; actual ordering tested by scheduler state
+    call test_assert_true low_pid "low priority process created"
+    if not equal it TEST_PASS
+        return it
+    end
+    call test_assert_true high_pid "high priority process created"
+    return it
+
+test_low_priority:
+    call yield
+    call sys_exit 0
+    return 0
+
+test_high_priority:
+    call yield
+    call sys_exit 0
+    return 0
+
+###############################################################################
+# test_scheduler_round_robin — Equal priority processes get fair time
+###############################################################################
+
+test_scheduler_round_robin:
+    a pid1
+    a pid2
+    a runs1
+    a runs2
+    store 0 into runs1
+    store 0 into runs2
+    call process_create test_rr_worker1 5
+    store it into pid1
+    call process_create test_rr_worker2 5
+    store it into pid2
+    # Let them run for a few ticks
+    call sys_sleep 50
+    # Verify both made progress (simplified: check they exist)
+    call test_assert_true pid1 "RR worker 1 survived"
+    if not equal it TEST_PASS
+        return it
+    end
+    call test_assert_true pid2 "RR worker 2 survived"
+    return it
+
+test_rr_worker1:
+    call yield
+    call sys_exit 0
+    return 0
+
+test_rr_worker2:
+    call yield
+    call sys_exit 0
+    return 0
+
+###############################################################################
+# test_process_max_limit — Create up to MAX_PROCESSES
+###############################################################################
+
+test_process_max_limit:
+    a i
+    a pid
+    a count
+    store 0 into count
+    store 0 into i
+test_max_loop:
+    if greater_or_equal i 256
+        jump test_max_done
+    end
+    call process_create test_dummy 5
+    store it into pid
+    if equal pid 0
+        jump test_max_done
+    end
+    add count 1
+    store it into count
+    add i 1
+    store it into i
+    jump test_max_loop
+test_max_done:
+    print "[TEST] Created "
+    load count
+    call serial_print_dec
+    print " processes"
+    # Cleanup
+    store 0 into i
+test_max_cleanup:
+    if greater_or_equal i count
+        jump test_max_pass
+    end
+    # Note: process table cleanup simplified
+    add i 1
+    store it into i
+    jump test_max_cleanup
+test_max_pass:
+    return TEST_PASS
+
+test_dummy:
+    call sys_exit 0
+    return 0
+
+###############################################################################
+# test_context_switch_preserves_regs — Verify register integrity
+###############################################################################
+
+test_context_switch_preserves_regs:
+    a pid
+    call process_create test_reg_preserve 5
+    store it into pid
+    call test_assert_true pid "reg preserve process created"
+    if not equal it TEST_PASS
+        return it
+    end
+    call sys_sleep 20
+    return TEST_PASS
+
+test_reg_preserve:
+    a test_val
+    store 305419896 into test_val
+    call yield
+    # After yield, test_val should still be 305419896
+    load test_val
+    call test_assert_equal 305419896 it "register corrupted after context switch"
+    call sys_exit 0
+    return 0

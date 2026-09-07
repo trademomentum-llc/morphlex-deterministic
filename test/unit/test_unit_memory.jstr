@@ -1,0 +1,223 @@
+###############################################################################
+# test/unit/test_unit_memory.jstr — Memory Manager Unit Tests
+#
+# Tests: PMM, VMM, Heap (kmalloc/kfree)
+# --- Footprint Budget ---
+# Type: unit test
+# Worst-case stack: 2048 bytes
+# Deterministic: yes
+# Denominator mapping: #2 Budget, #7 Origin Vault
+###############################################################################
+
+###############################################################################
+# test_pmm_alloc_free — Physical page allocation cycle
+###############################################################################
+
+test_pmm_alloc_free:
+    a page
+    call pmm_alloc
+    store it into page
+    call test_assert_not_null page "pmm_alloc returned null"
+    if not equal it TEST_PASS
+        return it
+    end
+    call pmm_free page
+    return TEST_PASS
+
+###############################################################################
+# test_pmm_exhaustion — Allocate all available pages
+###############################################################################
+
+test_pmm_exhaustion:
+    a pages 64
+    a i
+    a count
+    store 0 into count
+    store 0 into i
+
+test_pmm_loop:
+    if greater_or_equal i 64
+        jump test_pmm_exhaust_done
+    end
+    call pmm_alloc
+    store it into pages at i
+    if equal it 0
+        jump test_pmm_exhaust_done
+    end
+    add count 1
+    store it into count
+    add i 1
+    store it into i
+    jump test_pmm_loop
+
+test_pmm_exhaust_done:
+    # Free all allocated pages
+    store 0 into i
+test_pmm_free_loop:
+    if greater_or_equal i count
+        jump test_pmm_exhaust_pass
+    end
+    load pages at i
+    call pmm_free it
+    add i 1
+    store it into i
+    jump test_pmm_free_loop
+
+test_pmm_exhaust_pass:
+    print "[TEST] PMM exhaustion: allocated "
+    load count
+    call serial_print_dec
+    print " pages"
+    return TEST_PASS
+
+###############################################################################
+# test_kmalloc_basic — Single allocation and readback
+###############################################################################
+
+test_kmalloc_basic:
+    a buf
+    call kmalloc 256
+    store it into buf
+    call test_assert_not_null buf "kmalloc(256) returned null"
+    if not equal it TEST_PASS
+        return it
+    end
+    store 3735928559 into buf at 0
+    load buf at 0
+    call test_assert_equal 3735928559 it "kmalloc readback mismatch"
+    store result into it
+    call kfree buf
+    return it
+
+###############################################################################
+# test_kmalloc_zero — Zero-size allocation handling
+###############################################################################
+
+test_kmalloc_zero:
+    a buf
+    call kmalloc 0
+    store it into buf
+    # Zero-size allocation should return null or a valid minimal block
+    # Either is acceptable — just don't crash
+    if not equal buf 0
+        call kfree buf
+    end
+    return TEST_PASS
+
+###############################################################################
+# test_kmalloc_large — Large allocation (1 page)
+###############################################################################
+
+test_kmalloc_large:
+    a buf
+    call kmalloc 4096
+    store it into buf
+    call test_assert_not_null buf "kmalloc(4096) returned null"
+    if not equal it TEST_PASS
+        return it
+    end
+    # Write pattern across full page
+    store 305419896 into buf at 0
+    store 3735928559 into buf at 1023
+    load buf at 0
+    call test_assert_equal 305419896 it "large alloc head corruption"
+    if not equal it TEST_PASS
+        call kfree buf
+        return it
+    end
+    load buf at 1023
+    call test_assert_equal 3735928559 it "large alloc tail corruption"
+    store it into it
+    call kfree buf
+    return it
+
+###############################################################################
+# test_kfree_null — Free null pointer (should not panic)
+###############################################################################
+
+test_kfree_null:
+    call kfree 0
+    return TEST_PASS
+
+###############################################################################
+# test_vmm_map_page — Virtual to physical mapping
+###############################################################################
+
+test_vmm_map_page:
+    a phys
+    a virt
+    call pmm_alloc
+    store it into phys
+    call test_assert_not_null phys "pmm_alloc for VMM test"
+    if not equal it TEST_PASS
+        return it
+    end
+    store 5368709120 into virt  # 0x140000000 (higher-half)
+    call vmm_map_page virt phys 3
+    # Verify by writing and reading back
+    store 51966 into virt at 0
+    load virt at 0
+    call test_assert_equal 51966 it "VMM map readback failed"
+    store it into it
+    call vmm_unmap_page virt
+    call pmm_free phys
+    return it
+
+###############################################################################
+# test_heap_fragmentation — Allocate/free pattern to stress fragmentation
+###############################################################################
+
+test_heap_fragmentation:
+    a blocks 16
+    a i
+    a j
+    # Allocate 16 blocks of varying sizes
+    store 0 into i
+test_frag_alloc:
+    if greater_or_equal i 16
+        jump test_frag_free_odd
+    end
+    add i 1
+    multiply it 16
+    call kmalloc it
+    store it into blocks at i
+    add i 1
+    store it into i
+    jump test_frag_alloc
+
+    # Free odd-indexed blocks
+ test_frag_free_odd:
+    store 1 into i
+test_frag_free_loop:
+    if greater_or_equal i 16
+        jump test_frag_free_even
+    end
+    load blocks at i
+    call kfree it
+    add i 2
+    store it into i
+    jump test_frag_free_loop
+
+    # Free even-indexed blocks
+ test_frag_free_even:
+    store 0 into i
+test_frag_free_even_loop:
+    if greater_or_equal i 16
+        jump test_frag_realloc
+    end
+    load blocks at i
+    call kfree it
+    add i 2
+    store it into i
+    jump test_frag_free_even_loop
+
+    # Reallocate — should succeed despite fragmentation
+ test_frag_realloc:
+    call kmalloc 128
+    store it into i
+    call test_assert_not_null i "fragmentation realloc failed"
+    if not equal it TEST_PASS
+        return it
+    end
+    call kfree i
+    return TEST_PASS

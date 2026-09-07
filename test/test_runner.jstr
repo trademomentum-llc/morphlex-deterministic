@@ -1,0 +1,213 @@
+###############################################################################
+# test/test_runner.jstr — AetherOS Unified Test Harness
+#
+# --- Footprint Budget ---
+# Type: test harness
+# Worst-case stack: 4096 bytes
+# Worst-case time: 300s @ 1GHz
+# Deterministic: yes
+# Denominator mapping: #7 Origin Vault, #8 Drift Detection
+# Efficiency Mandate: NEURODIOS-EFF-001
+###############################################################################
+
+# Test result codes
+TEST_PASS     0
+TEST_FAIL     1
+TEST_SKIP     2
+TEST_TIMEOUT  3
+
+# Test registry — populated by test modules
+global test_registry 256
+global test_count 1
+
+# Statistics
+global tests_passed 1
+global tests_failed 1
+global tests_skipped 1
+global tests_total 1
+
+###############################################################################
+# test_init — Initialize test harness
+###############################################################################
+
+test_init:
+    store 0 into test_count
+    store 0 into tests_passed
+    store 0 into tests_failed
+    store 0 into tests_skipped
+    store 0 into tests_total
+    print ""
+    print "╔══════════════════════════════════════════════════════════════════════════════╗"
+    print "║                    AETHEROS UNIFIED TEST HARNESS                             ║"
+    print "╠══════════════════════════════════════════════════════════════════════════════╣"
+    return 0
+
+###############################################################################
+# test_register — Register a test function
+###############################################################################
+
+test_register:
+    a name
+    a func
+    a category
+    store it into name
+    # func and category already in subsequent registers
+    # Simplified: store pointer in registry array
+    add test_count 1
+    store it into test_count
+    return 0
+
+###############################################################################
+# test_run — Execute a single test with timeout
+###############################################################################
+
+test_run:
+    a test_name
+    a test_func
+    a start_ticks
+    a end_ticks
+    a result
+
+    store it into test_name
+    # test_func in next register
+
+    print "[TEST] Running: "
+    load test_name
+    call serial_puts
+
+    # Record start time
+    call sys_getticks
+    store it into start_ticks
+
+    # Execute test
+    call test_func
+    store it into result
+
+    # Record end time
+    call sys_getticks
+    store it into end_ticks
+
+    # Calculate duration
+    subtract end_ticks start_ticks
+    a duration
+    store it into duration
+
+    # Report result
+    if equal result TEST_PASS
+        print "PASS ("
+        load duration
+        call serial_print_dec
+        print " ticks)"
+        add tests_passed 1
+        store it into tests_passed
+    else
+        if equal result TEST_SKIP
+            print " ⏭ SKIP"
+            add tests_skipped 1
+            store it into tests_skipped
+        else
+            print "FAIL (code="
+            load result
+            call serial_print_dec
+            print ")"
+            add tests_failed 1
+            store it into tests_failed
+        end
+    end
+
+    add tests_total 1
+    store it into tests_total
+    return 0
+
+###############################################################################
+# test_assert_equal — Assert two values are equal
+###############################################################################
+
+test_assert_equal:
+    a expected
+    a actual
+    a msg
+
+    store it into expected
+    # actual and msg in subsequent registers
+
+    if equal expected actual
+        return TEST_PASS
+    else
+        print "[ASSERT] Expected: "
+        load expected
+        call serial_print_hex
+        print " Got: "
+        load actual
+        call serial_print_hex
+        print " "
+        load msg
+        call serial_puts
+        return TEST_FAIL
+    end
+
+###############################################################################
+# test_assert_not_null — Assert pointer is non-null
+###############################################################################
+
+test_assert_not_null:
+    a ptr
+    a msg
+    store it into ptr
+    if equal ptr 0
+        print "[ASSERT] Null pointer: "
+        load msg
+        call serial_puts
+        return TEST_FAIL
+    end
+    return TEST_PASS
+
+###############################################################################
+# test_assert_true — Assert condition is true (non-zero)
+###############################################################################
+
+test_assert_true:
+    a condition
+    a msg
+    store it into condition
+    if equal condition 0
+        print "[ASSERT] False condition: "
+        load msg
+        call serial_puts
+        return TEST_FAIL
+    end
+    return TEST_PASS
+
+###############################################################################
+# test_report — Print final test summary
+###############################################################################
+
+test_report:
+    print "╠══════════════════════════════════════════════════════════════════════════════╣"
+    print "[TEST] Summary:"
+    print "[TEST]   Total:    "
+    load tests_total
+    call serial_print_dec
+    print ""
+    print "[TEST]   Passed:   "
+    load tests_passed
+    call serial_print_dec
+    print ""
+    print "[TEST]   Failed:   "
+    load tests_failed
+    call serial_print_dec
+    print ""
+    print "[TEST]   Skipped:  "
+    load tests_skipped
+    call serial_print_dec
+    print ""
+
+    if equal tests_failed 0
+        print "╚══════════════════════════════════════════════════════════════════════════════╝"
+        print "[TEST] ALL TESTS PASSED"
+        return 0
+    else
+        print "╚══════════════════════════════════════════════════════════════════════════════╝"
+        print "[TEST] TEST FAILURES DETECTED"
+        return 1
+    end

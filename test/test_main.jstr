@@ -1,0 +1,93 @@
+###############################################################################
+# test/test_main.jstr — Test Suite Entry Point
+#
+# Build with: make test (compiles kernel with test_main instead of kernel_main)
+# --- Footprint Budget ---
+# Type: test entry point
+# Worst-case time: 600s
+# Deterministic: yes
+###############################################################################
+
+test_main:
+    call test_init
+
+    # === UNIT TESTS ===
+    print ""
+    print "[SUITE] === UNIT TESTS ==="
+    call test_run "pmm_alloc_free" test_pmm_alloc_free
+    call test_run "pmm_exhaustion" test_pmm_exhaustion
+    call test_run "kmalloc_basic" test_kmalloc_basic
+    call test_run "kmalloc_zero" test_kmalloc_zero
+    call test_run "kmalloc_large" test_kmalloc_large
+    call test_run "kfree_null" test_kfree_null
+    call test_run "vmm_map_page" test_vmm_map_page
+    call test_run "heap_fragmentation" test_heap_fragmentation
+    call test_run "process_create_destroy" test_process_create_destroy
+    call test_run "process_priority" test_process_priority
+    call test_run "scheduler_round_robin" test_scheduler_round_robin
+    call test_run "process_max_limit" test_process_max_limit
+    call test_run "context_switch_preserves_regs" test_context_switch_preserves_regs
+    call test_run "ipc_buffer_alloc_free" test_ipc_buffer_alloc_free
+    call test_run "ipc_send_receive" test_ipc_send_receive
+    call test_run "ipc_message_size_boundary" test_ipc_message_size_boundary
+    call test_run "ipc_buffer_exhaustion" test_ipc_buffer_exhaustion
+
+    # === LOAD TESTS ===
+    print ""
+    print "[SUITE] === LOAD TESTS ==="
+    call test_run "load_memory_pressure" test_load_memory_pressure
+    call test_run "load_process_churn" test_load_process_churn
+    call test_run "load_ipc_throughput" test_load_ipc_throughput
+
+    # === STRESS TESTS ===
+    print ""
+    print "[SUITE] === STRESS TESTS ==="
+    call test_run "stress_heap_exhaustion" test_stress_heap_exhaustion
+    call test_run "stress_process_flood" test_stress_process_flood
+    call test_run "stress_stack_overflow" test_stress_stack_overflow
+    call test_run "stress_irq_storm" test_stress_irq_storm
+
+    # === UX TESTS ===
+    print ""
+    print "[SUITE] === UX TESTS ==="
+    call test_run "ux_help_command" test_ux_help_command
+    call test_run "ux_unknown_command" test_ux_unknown_command
+    call test_run "ux_command_discovery" test_ux_command_discovery
+    call test_run "ux_prompt_format" test_ux_prompt_format
+    call test_run "ux_output_readability" test_ux_output_readability
+
+    # === USABILITY TESTS ===
+    print ""
+    print "[SUITE] === USABILITY TESTS ==="
+    call test_run "usability_error_messages" test_usability_error_messages
+    call test_run "usability_documentation_coverage" test_usability_documentation_coverage
+    call test_run "usability_footprint_visibility" test_usability_footprint_visibility
+    call test_run "usability_startup_feedback" test_usability_startup_feedback
+
+    # === REGRESSION TESTS ===
+    print ""
+    print "[SUITE] === REGRESSION TESTS ==="
+    call test_run "regression_kfree_double_free" test_regression_kfree_double_free
+    call test_run "regression_pmm_alloc_zero" test_regression_pmm_alloc_zero
+    call test_run "regression_ipc_buffer_leak" test_regression_ipc_buffer_leak
+    call test_run "regression_scheduler_starvation" test_regression_scheduler_starvation
+    call test_run "regression_serial_deadlock" test_regression_serial_deadlock
+
+    # === NON-FUNCTIONAL TESTS ===
+    print ""
+    print "[SUITE] === NON-FUNCTIONAL TESTS ==="
+    call test_run "perf_context_switch" test_perf_context_switch
+    call test_run "perf_syscall_overhead" test_perf_syscall_overhead
+    call test_run "perf_heap_allocation" test_perf_heap_allocation
+    call test_run "security_null_deref" test_security_null_deref
+    call test_run "security_stack_canary" test_security_stack_canary
+    call test_run "reliability_watchdog" test_reliability_watchdog
+    call test_run "maintainability_footprint_budgets" test_maintainability_footprint_budgets
+    call test_run "maintainability_code_comments" test_maintainability_code_comments
+
+    # === REPORT ===
+    call test_report
+
+    # Halt or return to shell
+    call cpu_halt
+    return 0

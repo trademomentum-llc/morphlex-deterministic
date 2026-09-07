@@ -1,0 +1,145 @@
+###############################################################################
+# test/load/test_load.jstr — Load Tests: Sustained Operation
+#
+# Tests: System under expected operational load for extended duration
+# --- Footprint Budget ---
+# Type: load test
+# Worst-case time: 600s
+# Deterministic: yes
+# Denominator mapping: #2 Budget, #5 Adaptation Offset
+###############################################################################
+
+###############################################################################
+# test_load_memory_pressure — Sustained alloc/free at 80% heap capacity
+###############################################################################
+
+test_load_memory_pressure:
+    a iterations
+    a successes
+    a failures
+    store 0 into iterations
+    store 0 into successes
+    store 0 into failures
+
+test_load_mem_loop:
+    if greater_or_equal iterations 1000
+        jump test_load_mem_report
+    end
+
+    a buf
+    call kmalloc 512
+    store it into buf
+
+    if equal buf 0
+        add failures 1
+        store it into failures
+    else
+        # Write pattern to ensure memory is usable
+        store iterations into buf at 0
+        load buf at 0
+        if equal it iterations
+            add successes 1
+            store it into successes
+        else
+            add failures 1
+            store it into failures
+        end
+        call kfree buf
+    end
+
+    add iterations 1
+    store it into iterations
+    jump test_load_mem_loop
+
+test_load_mem_report:
+    print "[LOAD] Memory pressure test: "
+    load successes
+    call serial_print_dec
+    print " successes, "
+    load failures
+    call serial_print_dec
+    print " failures"
+
+    if equal failures 0
+        return TEST_PASS
+    else
+        print "[LOAD] FAIL: memory corruption under load"
+        return TEST_FAIL
+    end
+
+###############################################################################
+# test_load_process_churn — Rapid process creation/destruction
+###############################################################################
+
+test_load_process_churn:
+    a i
+    a pid
+    a created
+    store 0 into i
+    store 0 into created
+
+test_load_churn_loop:
+    if greater_or_equal i 100
+        jump test_load_churn_report
+    end
+    call process_create test_churn_worker 5
+    store it into pid
+    if greater pid 0
+        add created 1
+        store it into created
+        call process_exit pid
+    end
+    add i 1
+    store it into i
+    jump test_load_churn_loop
+
+test_load_churn_report:
+    print "[LOAD] Process churn: "
+    load created
+    call serial_print_dec
+    print " / 100 created"
+    if greater_or_equal created 95
+        return TEST_PASS
+    else
+        return TEST_FAIL
+    end
+
+test_churn_worker:
+    call sys_exit 0
+    return 0
+
+###############################################################################
+# test_load_ipc_throughput — Message throughput under sustained load
+###############################################################################
+
+test_load_ipc_throughput:
+    a i
+    a sent
+    a msg 12
+    store 0 into i
+    store 0 into sent
+    store 65 into msg at 0
+
+test_load_ipc_loop:
+    if greater_or_equal i 500
+        jump test_load_ipc_report
+    end
+    call ipc_send 0 msg 1
+    if equal it 0
+        add sent 1
+        store it into sent
+    end
+    add i 1
+    store it into i
+    jump test_load_ipc_loop
+
+test_load_ipc_report:
+    print "[LOAD] IPC throughput: "
+    load sent
+    call serial_print_dec
+    print " / 500 messages sent"
+    if greater_or_equal sent 450
+        return TEST_PASS
+    else
+        return TEST_FAIL
+    end
