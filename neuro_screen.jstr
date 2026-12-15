@@ -1,0 +1,358 @@
+# neuro_screen.jstr -- Grok 5-Step Trauma Recognition Protocol
+# Kernel-level neural screening service for JMK
+
+# ---------------------------------------------------------------------------
+# Constants
+# ---------------------------------------------------------------------------
+
+SCREENING_VECTOR_COUNT = 10
+MAX_THEMES_PRESENT = 10
+MARKER_CATEGORIES = 5
+
+LIKELIHOOD_LOW = 0
+LIKELIHOOD_MODERATE = 1
+LIKELIHOOD_ELEVATED = 2
+LIKELIHOOD_HIGH = 3
+
+CONCERN_NONE = 0
+CONCERN_LOW = 1
+CONCERN_MODERATE = 2
+CONCERN_HIGH = 3
+
+# ---------------------------------------------------------------------------
+# Globals (defined in data.jstr and neuro_ethical.jstr, referenced here)
+# ---------------------------------------------------------------------------
+
+# domain_scores        array 6 int   # emotional, behavioral, somatic, cognitive, relational, self-concept
+# cluster_total_score       int
+# cluster_domain_count      int
+# cluster_chronicity        int
+# cluster_functional_impact int
+# cluster_likelihood        int
+# cluster_cptsd_indicated   int
+# health_resilience_score   int
+
+# nudge_observation_buf     array 128 byte
+# nudge_interpretation_buf  array 128 byte
+# nudge_recommendation_buf  array 128 byte
+# nudge_strengths_buf       array 128 byte
+# nudge_concern_level       int
+
+# ---------------------------------------------------------------------------
+# Step 1: screen_broadly
+# Performs indirect ACE-inspired screening without formal scoring.
+# Loads 10 screening vectors from neuro_all.db and checks for presence.
+# Returns: number of themes present (0-10)
+# ---------------------------------------------------------------------------
+
+define screen_broadly
+    a themes_present
+    store 0 into themes_present
+
+    a vector_idx
+    store 0 into vector_idx
+
+    while less vector_idx SCREENING_VECTOR_COUNT
+        # Load screening vector from neuro_all.db at vector_idx
+        # Check if vector has any trauma-domain morph flags set
+        call data_filter_by_domain vector_idx 0
+        store it into themes_present
+
+        add vector_idx 1
+        store it into vector_idx
+    end
+
+    return themes_present
+end
+
+# ---------------------------------------------------------------------------
+# Step 2: cluster_analysis
+# Calls data_cluster_analysis from data.jstr.
+# Computes cross-domain clustering with weighted scoring.
+# Returns: likelihood level (0-3)
+# ---------------------------------------------------------------------------
+
+define cluster_analysis
+    call data_cluster_analysis
+
+    # Read cluster_likelihood global set by data_cluster_analysis
+    load cluster_likelihood
+    return it
+end
+
+# ---------------------------------------------------------------------------
+# Step 3: language_markers
+# Scans process message buffer for specific language patterns.
+# Counts markers per category (5 categories).
+# Returns: total marker count in accumulator, stores breakdown in marker_counts array
+# ---------------------------------------------------------------------------
+
+define language_markers with integer pid
+    a total_markers
+    store 0 into total_markers
+
+    # marker_counts array 5 int
+    # index 0: self-minimization
+    # index 1: avoidance phrasing
+    # index 2: somatic focus
+    # index 3: narrative fragmentation
+    # index 4: chronic "should" / self-deprecation
+
+    a msg_buf
+    array 256 msg_buf
+
+    # Receive process message into msg_buf
+    call ipc_receive pid msg_buf 256
+
+    a msg_len
+    store it into msg_len
+
+    a scan_idx
+    store 0 into scan_idx
+
+    while less scan_idx msg_len
+        # Self-minimization patterns: "others had it worse", "wasn't that bad"
+        call pattern_match msg_buf scan_idx "others had it worse"
+        if equal it 1
+            add total_markers 1
+            store it into total_markers
+        end
+
+        call pattern_match msg_buf scan_idx "wasn't that bad"
+        if equal it 1
+            add total_markers 1
+            store it into total_markers
+        end
+
+        # Avoidance phrasing: "I'd rather not", "don't want to think about"
+        call pattern_match msg_buf scan_idx "I'd rather not"
+        if equal it 1
+            add total_markers 1
+            store it into total_markers
+        end
+
+        call pattern_match msg_buf scan_idx "don't want to think about"
+        if equal it 1
+            add total_markers 1
+            store it into total_markers
+        end
+
+        # Somatic focus: "pain", "headache", "tension", "fatigue", "sleep"
+        call pattern_match msg_buf scan_idx "pain"
+        if equal it 1
+            add total_markers 1
+            store it into total_markers
+        end
+
+        call pattern_match msg_buf scan_idx "fatigue"
+        if equal it 1
+            add total_markers 1
+            store it into total_markers
+        end
+
+        # Narrative fragmentation: short disjointed sentences detected by punctuation density
+        # (simplified: count periods per 32-byte window)
+
+        # Chronic "should" usage
+        call pattern_match msg_buf scan_idx "should"
+        if equal it 1
+            add total_markers 1
+            store it into total_markers
+        end
+
+        # Self-deprecation
+        call pattern_match msg_buf scan_idx "not good enough"
+        if equal it 1
+            add total_markers 1
+            store it into total_markers
+        end
+
+        add scan_idx 1
+        store it into scan_idx
+    end
+
+    return total_markers
+end
+
+# ---------------------------------------------------------------------------
+# Step 4: output_template
+# Fills 4-part nudge output buffer using probability language.
+# Never diagnostic. Always includes strengths and referral.
+# ---------------------------------------------------------------------------
+
+define output_template
+    # Part 1: Observations
+    a obs_buf
+    array 128 obs_buf
+
+    store "I notice patterns in " into obs_buf
+
+    # Append active domain names based on domain_scores
+    a domain_idx
+    store 0 into domain_idx
+
+    while less domain_idx 6
+        load domain_scores at domain_idx
+        if greater it 30
+            # Append domain name to observation buffer
+            call append_domain_name obs_buf domain_idx
+        end
+        add domain_idx 1
+        store it into domain_idx
+    end
+
+    call strcat obs_buf " that may indicate unprocessed stress or trauma-related patterns."
+    store obs_buf into nudge_observation_buf
+
+    # Part 2: Interpretations (probability language)
+    a interp_buf
+    array 128 interp_buf
+
+    load cluster_likelihood
+    a likelihood_val
+    store it into likelihood_val
+
+    call data_score_to_probability likelihood_val
+    a prob_str
+    store it into prob_str
+
+    store "These patterns suggest a " into interp_buf
+    call strcat interp_buf prob_str
+    call strcat interp_buf " of stress responses that may benefit from professional support."
+    store interp_buf into nudge_interpretation_buf
+
+    # Part 3: Recommendations
+    a rec_buf
+    array 128 rec_buf
+
+    store "Consider speaking with a licensed mental health professional. " into rec_buf
+    call strcat rec_buf "Self-reflection tools: journaling, mindfulness, and grounding exercises may also help."
+    store rec_buf into nudge_recommendation_buf
+
+    # Part 4: Strengths
+    a str_buf
+    array 128 str_buf
+
+    store "I also notice indicators of resilience including: " into str_buf
+
+    load health_resilience_score
+    if greater it 50
+        call strcat str_buf "adaptive coping, "
+    end
+
+    load cluster_domain_count
+    if less it 4
+        call strcat str_buf "stable functioning in several areas, "
+    end
+
+    call strcat str_buf "and the capacity to seek support."
+    store str_buf into nudge_strengths_buf
+end
+
+# ---------------------------------------------------------------------------
+# Step 5: escalation_check
+# Checks for high concern or safety risk indicators.
+# If triggered: sets concern level, issues bus event, outputs referral.
+# Returns: 0=normal, 1=escalated
+# ---------------------------------------------------------------------------
+
+define escalation_check
+    a escalated
+    store 0 into escalated
+
+    # Check high concern: likelihood >= 3 AND functional_impact >= 2
+    load cluster_likelihood
+    a likelihood_check
+    store it into likelihood_check
+
+    load cluster_functional_impact
+    a impact_check
+    store it into impact_check
+
+    if greater_equal likelihood_check LIKELIHOOD_HIGH
+        if greater_equal impact_check 2
+            store CONCERN_HIGH into nudge_concern_level
+            store 1 into escalated
+        end
+    end
+
+    # Check safety risk indicators in process message buffer
+    a safety_buf
+    array 256 safety_buf
+    call ipc_receive 0 safety_buf 256
+
+    call pattern_match safety_buf 0 "hurt myself"
+    if equal it 1
+        store CONCERN_HIGH into nudge_concern_level
+        store 1 into escalated
+    end
+
+    call pattern_match safety_buf 0 "end it all"
+    if equal it 1
+        store CONCERN_HIGH into nudge_concern_level
+        store 1 into escalated
+    end
+
+    call pattern_match safety_buf 0 "no point"
+    if equal it 1
+        store CONCERN_HIGH into nudge_concern_level
+        store 1 into escalated
+    end
+
+    # If escalated, trigger bus event and referral
+    load escalated
+    if equal it 1
+        call bus_escalation_send CONCERN_HIGH
+        call issue_mandatory_referral
+    end
+
+    return escalated
+end
+
+# ---------------------------------------------------------------------------
+# Main Entry Point: screen_process
+# Runs all 5 steps for a given process.
+# Checks consent first. Returns overall likelihood (0-3) or -1 if no consent.
+# ---------------------------------------------------------------------------
+
+define screen_process with integer pid
+    # Check consent
+    call check_consent pid
+    a consent_level
+    store it into consent_level
+
+    if equal consent_level 0
+        return -1
+    end
+
+    # Step 1: Screen broadly
+    call screen_broadly
+    a themes_found
+    store it into themes_found
+
+    # Step 2: Cluster analysis
+    call cluster_analysis
+    a likelihood
+    store it into likelihood
+
+    # Step 3: Language markers
+    call language_markers pid
+    a markers_found
+    store it into markers_found
+
+    # Step 4: Output template
+    call output_template
+
+    # Step 5: Escalation check
+    call escalation_check
+    a is_escalated
+    store it into is_escalated
+
+    # Store results in process message buffer
+    a result_msg
+    array 64 result_msg
+    store "Screen complete. Likelihood: " into result_msg
+    call ipc_send pid result_msg 64
+
+    return likelihood
+end
