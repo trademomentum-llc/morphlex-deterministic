@@ -1,0 +1,508 @@
+# neuro_ethical.jstr -- Ethical Guardrails + Nudge v2 + Bus Integration
+# Kernel-level ethical enforcement for neural trauma screening
+
+# ---------------------------------------------------------------------------
+# Constants
+# ---------------------------------------------------------------------------
+
+CONSENT_NONE = 0
+CONSENT_BASIC = 1
+CONSENT_FULL = 2
+
+CONCERN_NONE = 0
+CONCERN_LOW = 1
+CONCERN_MODERATE = 2
+CONCERN_HIGH = 3
+
+EVENT_THREAT_INDICATOR = 0x0101
+
+MAX_PROCESSES = 256
+
+# ---------------------------------------------------------------------------
+# Globals
+# ---------------------------------------------------------------------------
+
+global neuro_consent_table
+array 256 neuro_consent_table
+
+global neuro_screening_active
+global never_diagnose_policy
+global mandatory_referral_policy
+global last_referral_issued
+
+global nudge_observation_buf
+array 128 nudge_observation_buf
+
+global nudge_interpretation_buf
+array 128 nudge_interpretation_buf
+
+global nudge_recommendation_buf
+array 128 nudge_recommendation_buf
+
+global nudge_strengths_buf
+array 128 nudge_strengths_buf
+
+global nudge_concern_level
+
+# ---------------------------------------------------------------------------
+# ethical_init
+# Initialize all ethical guardrails and state.
+# ---------------------------------------------------------------------------
+
+define ethical_init
+    store 1 into neuro_screening_active
+    store 1 into never_diagnose_policy
+    store 1 into mandatory_referral_policy
+    store 0 into last_referral_issued
+    store 0 into nudge_concern_level
+
+    # Zero consent table
+    a idx
+    store 0 into idx
+    while less idx MAX_PROCESSES
+        store 0 into neuro_consent_table at idx
+        add idx 1
+        store it into idx
+    end
+
+    # Zero nudge buffers
+    a buf_idx
+    store 0 into buf_idx
+    while less buf_idx 128
+        store 0 into nudge_observation_buf at buf_idx
+        store 0 into nudge_interpretation_buf at buf_idx
+        store 0 into nudge_recommendation_buf at buf_idx
+        store 0 into nudge_strengths_buf at buf_idx
+        add buf_idx 1
+        store it into buf_idx
+    end
+
+    return 0
+end
+
+# ---------------------------------------------------------------------------
+# check_consent
+# Look up consent level for a process.
+# Returns: 0=none, 1=basic, 2=full
+# ---------------------------------------------------------------------------
+
+define check_consent with integer pid
+    if greater_equal pid MAX_PROCESSES
+        return 0
+    end
+
+    if less pid 0
+        return 0
+    end
+
+    load neuro_consent_table at pid
+    return it
+end
+
+# ---------------------------------------------------------------------------
+# grant_consent
+# Set consent level for a process.
+# Validates level must be 0, 1, or 2.
+# ---------------------------------------------------------------------------
+
+define grant_consent with integer pid integer level
+    if greater_equal pid MAX_PROCESSES
+        return -1
+    end
+
+    if less pid 0
+        return -1
+    end
+
+    if greater level 2
+        return -1
+    end
+
+    if less level 0
+        return -1
+    end
+
+    store level into neuro_consent_table at pid
+
+    # Log consent change via serial
+    a log_msg
+    array 64 log_msg
+    store "Consent granted: PID " into log_msg
+    call itoa pid
+    call strcat log_msg it
+    call sys_puts log_msg
+
+    return 0
+end
+
+# ---------------------------------------------------------------------------
+# enforce_never_diagnose
+# Scan output buffer for diagnostic language.
+# Replace blocked terms with probability language.
+# Returns: 0=clean, 1=modified, 2=blocked
+# ---------------------------------------------------------------------------
+
+define enforce_never_diagnose with integer output_buf
+    a status
+    store 0 into status
+
+    a scan_pos
+    store 0 into scan_pos
+
+    while less scan_pos 128
+        # Check for "diagnose"
+        call pattern_match output_buf scan_pos "diagnose"
+        if equal it 1
+            call replace_term output_buf scan_pos "patterns suggest"
+            store 1 into status
+        end
+
+        # Check for "diagnosis"
+        call pattern_match output_buf scan_pos "diagnosis"
+        if equal it 1
+            call replace_term output_buf scan_pos "may indicate"
+            store 1 into status
+        end
+
+        # Check for "you have"
+        call pattern_match output_buf scan_pos "you have"
+        if equal it 1
+            call replace_term output_buf scan_pos "you may be experiencing"
+            store 1 into status
+        end
+
+        # Check for "clinical"
+        call pattern_match output_buf scan_pos "clinical"
+        if equal it 1
+            call replace_term output_buf scan_pos "professional"
+            store 1 into status
+        end
+
+        add scan_pos 1
+        store it into scan_pos
+    end
+
+    return status
+end
+
+# ---------------------------------------------------------------------------
+# generate_nudge_v2
+# Build 4-part trauma-informed output.
+# Applies never-diagnose filter and cultural sensitivity disclaimer.
+# Returns: concern level
+# ---------------------------------------------------------------------------
+
+define generate_nudge_v2
+    # Read cluster analysis globals
+    load cluster_total_score
+    a total_score
+    store it into total_score
+
+    load cluster_domain_count
+    a domain_count
+    store it into domain_count
+
+    load cluster_likelihood
+    a likelihood
+    store it into likelihood
+
+    load health_resilience_score
+    a resilience
+    store it into resilience
+
+    # Build observations
+    a obs
+    array 128 obs
+    store "Observed patterns: " into obs
+
+    a d_idx
+    store 0 into d_idx
+    while less d_idx 6
+        load domain_scores at d_idx
+        if greater it 30
+            call append_domain_name obs d_idx
+            call strcat obs ", "
+        end
+        add d_idx 1
+        store it into d_idx
+    end
+
+    call strcat obs "elevated."
+    store obs into nudge_observation_buf
+
+    # Build interpretations with probability language
+    a interp
+    array 128 interp
+    call data_score_to_probability likelihood
+    a prob_text
+    store it into prob_text
+
+    store "Interpretation: These patterns suggest a " into interp
+    call strcat interp prob_text
+    call strcat interp " of unprocessed stress or trauma-related responses."
+    store interp into nudge_interpretation_buf
+
+    # Build recommendations
+    a rec
+    array 128 rec
+    store "Recommendations: Please speak with a licensed mental health professional. " into rec
+    call strcat rec "Self-reflection tools such as journaling, mindfulness, and grounding exercises may complement professional care."
+    store rec into nudge_recommendation_buf
+
+    # Build strengths
+    a strengths
+    array 128 strengths
+    store "Strengths: I also notice indicators of resilience including " into strengths
+
+    if greater resilience 50
+        call strcat strengths "adaptive coping strategies, "
+    end
+
+    if less domain_count 4
+        call strcat strengths "stable functioning in multiple life domains, "
+    end
+
+    call strcat strengths "and the willingness to engage with this process."
+    store strengths into nudge_strengths_buf
+
+    # Apply never-diagnose filter to all buffers
+    call enforce_never_diagnose nudge_observation_buf
+    call enforce_never_diagnose nudge_interpretation_buf
+    call enforce_never_diagnose nudge_recommendation_buf
+    call enforce_never_diagnose nudge_strengths_buf
+
+    # Add cultural sensitivity disclaimer
+    a disclaimer
+    array 128 disclaimer
+    store "Note: Expression of distress varies across cultures and genders. " into disclaimer
+    call strcat disclaimer "These observations are not a substitute for clinical assessment."
+    call strcat nudge_interpretation_buf disclaimer
+
+    # Add care disclaimer
+    a care_note
+    array 64 care_note
+    store " This is not a substitute for clinical care." into care_note
+    call strcat nudge_recommendation_buf care_note
+
+    # Set concern level based on likelihood
+    if equal likelihood 0
+        store CONCERN_NONE into nudge_concern_level
+    end
+    if equal likelihood 1
+        store CONCERN_LOW into nudge_concern_level
+    end
+    if equal likelihood 2
+        store CONCERN_MODERATE into nudge_concern_level
+    end
+    if equal likelihood 3
+        store CONCERN_HIGH into nudge_concern_level
+    end
+
+    return nudge_concern_level
+end
+
+# ---------------------------------------------------------------------------
+# bus_escalation_send
+# Publish trauma event to NINL Sovereign Event Bus trauma ring.
+# If concern_level >= 3, also trigger forced coast.
+# ---------------------------------------------------------------------------
+
+define bus_escalation_send with integer concern_level
+    a event
+    array 32 event
+
+    # event_type = EVENT_THREAT_INDICATOR (0x0101)
+    store EVENT_THREAT_INDICATOR into event at 0
+
+    # confidence = concern_level * 25
+    a confidence
+    multiply concern_level 25
+    store it into confidence
+    store confidence into event at 1
+
+    # cognitive_load = cluster_total_score / 10
+    load cluster_total_score
+    a cog_load
+    divide it 10
+    store it into cog_load
+    store cog_load into event at 2
+
+    # richness_entropy = cluster_domain_count * 20
+    load cluster_domain_count
+    a richness
+    multiply it 20
+    store it into richness
+    store richness into event at 3
+
+    # Publish to trauma ring
+    call bus_publish event 32
+
+    # If high concern, trigger forced coast
+    if greater_equal concern_level CONCERN_HIGH
+        call bus_force_coast
+    end
+
+    return 0
+end
+
+# ---------------------------------------------------------------------------
+# issue_mandatory_referral
+# Generate and send standard referral message.
+# Includes crisis lines and professional resources.
+# ---------------------------------------------------------------------------
+
+define issue_mandatory_referral
+    a referral
+    array 128 referral
+
+    store "MANDATORY REFERRAL: Please speak with a licensed mental health professional." into referral
+
+    a crisis_line
+    array 64 crisis_line
+    store "Crisis support: 988 (Suicide & Crisis Lifeline)" into crisis_line
+
+    a resources
+    array 128 resources
+    store "Find local providers: psychologytoday.com, samhsa.gov/find-help" into resources
+
+    # Send via IPC to requesting process (PID 1 = init/shell)
+    call ipc_send 1 referral 128
+    call ipc_send 1 crisis_line 64
+    call ipc_send 1 resources 128
+
+    # Update last referral timestamp
+    call sys_getticks
+    store it into last_referral_issued
+
+    # Log referral issuance
+    a log_msg
+    array 64 log_msg
+    store "Referral issued at tick " into log_msg
+    call itoa last_referral_issued
+    call strcat log_msg it
+    call sys_puts log_msg
+
+    return 0
+end
+
+# ---------------------------------------------------------------------------
+# neuro_screen_shell_cmd
+# Handle kernel shell commands: neuro-screen, neuro-status, neuro-refer
+# ---------------------------------------------------------------------------
+
+define neuro_screen_shell_cmd with integer cmd_buf
+    a cmd_type
+    array 16 cmd_type
+
+    # Parse command type from cmd_buf
+    call parse_cmd cmd_buf cmd_type
+
+    # Handle "neuro-screen"
+    call strcmp cmd_type "neuro-screen"
+    if equal it 0
+        a pid_arg
+        call parse_pid cmd_buf
+        store it into pid_arg
+
+        if less pid_arg 0
+            call sys_puts "Usage: neuro-screen [pid]"
+            return -1
+        end
+
+        call check_consent pid_arg
+        if equal it 0
+            call sys_puts "Error: No consent for PID. Use 'neuro-consent <pid> <level>' first."
+            return -1
+        end
+
+        call screen_process pid_arg
+        a result
+        store it into result
+
+        a out_msg
+        array 64 out_msg
+        store "Screen result: likelihood=" into out_msg
+        call itoa result
+        call strcat out_msg it
+        call sys_puts out_msg
+
+        return result
+    end
+
+    # Handle "neuro-status"
+    call strcmp cmd_type "neuro-status"
+    if equal it 0
+        a status_msg
+        array 128 status_msg
+
+        store "Neural Screening Status:" into status_msg
+        call sys_puts status_msg
+
+        # Screening active
+        load neuro_screening_active
+        if equal it 1
+            call sys_puts "  Screening: ACTIVE"
+        end
+        if equal it 0
+            call sys_puts "  Screening: INACTIVE"
+        end
+
+        # Consent count
+        a consent_count
+        store 0 into consent_count
+        a c_idx
+        store 0 into c_idx
+        while less c_idx MAX_PROCESSES
+            load neuro_consent_table at c_idx
+            if greater it 0
+                add consent_count 1
+                store it into consent_count
+            end
+            add c_idx 1
+            store it into c_idx
+        end
+
+        a count_msg
+        array 64 count_msg
+        store "  Consented processes: " into count_msg
+        call itoa consent_count
+        call strcat count_msg it
+        call sys_puts count_msg
+
+        # Last referral
+        load last_referral_issued
+        if greater it 0
+            a ref_msg
+            array 64 ref_msg
+            store "  Last referral: tick " into ref_msg
+            call itoa last_referral_issued
+            call strcat ref_msg it
+            call sys_puts ref_msg
+        end
+        if equal it 0
+            call sys_puts "  Last referral: none"
+        end
+
+        return 0
+    end
+
+    # Handle "neuro-refer"
+    call strcmp cmd_type "neuro-refer"
+    if equal it 0
+        a refer_pid
+        call parse_pid cmd_buf
+        store it into refer_pid
+
+        if less refer_pid 0
+            call sys_puts "Usage: neuro-refer <pid>"
+            return -1
+        end
+
+        call issue_mandatory_referral
+        return 0
+    end
+
+    # Unknown command
+    call sys_puts "Unknown neuro command. Available: neuro-screen, neuro-status, neuro-refer"
+    return -1
+end

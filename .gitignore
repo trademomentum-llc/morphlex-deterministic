@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.o
+/.build/
+/test-reports/
+/morphlex_arm64
+/jstar_raw_arm64
+/jstar_parse_arm64
+/jstar_typed_arm64

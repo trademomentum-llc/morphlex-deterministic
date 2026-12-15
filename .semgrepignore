@@ -1,0 +1,10 @@
+# Keep compiler verification code in the security scan, including test/.
+.git/
+.build/
+test-reports/
+*.o
+/morphlex_arm64
+/jstar_raw_arm64
+/jstar_parse_arm64
+/jstar_typed_arm64
+.DS_Store

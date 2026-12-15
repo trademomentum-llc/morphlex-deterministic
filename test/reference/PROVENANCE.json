@@ -1,0 +1,126 @@
+{
+  "repository": "https://github.com/trademomentum-llc/apps",
+  "revision": "0107c79000d59095e45413e7a8161519552d4ed9",
+  "purpose": "Independent offline compiler-stage oracle with documented FNV-1a substitution",
+  "files": [
+    {
+      "path": "test/reference/upstream/types.rs",
+      "source_path": "src/types.rs",
+      "source_blob_sha1": "cf821e5f2656e70c0ea96fee1e086838210d7a3d",
+      "transformations": [
+        "ASCII punctuation in comments",
+        "Remove unused serde and thiserror dependencies; standard-library error trait implementations"
+      ],
+      "sha256": "104d87405b429094e26e2f8865c7e084b925b8176aeb6531561fb4e9240ff771"
+    },
+    {
+      "path": "test/reference/upstream/ast.rs",
+      "source_path": "src/ast.rs",
+      "source_blob_sha1": "ffff79b712ee26cdba53b86859dce2596343eecf",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "6fb74c51bfe128611579b95b83b9bc0183f6609153f2509c763f9ea5753339f2"
+    },
+    {
+      "path": "test/reference/upstream/vectorizer.rs",
+      "source_path": "src/vectorizer.rs",
+      "source_blob_sha1": "cfaddb4af220fff332673eecc88abe0ad8ec92e7",
+      "transformations": [
+        "ASCII punctuation in comments",
+        "FNV-1a substitution matching the port's documented hash convention"
+      ],
+      "sha256": "894f2a9be0d4a4a49b5210d32268a2deda21e05bdd47889ed3f156e0743773b6"
+    },
+    {
+      "path": "test/reference/upstream/jstar/grammar.rs",
+      "source_path": "src/jstar/grammar.rs",
+      "source_blob_sha1": "112cd41b35feb839e9ea276fa2ed9a02ded15aac",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "3420b382ad4e707aa429ba03f54dffbe6ea14d2aa20ae5a93a028433e1b17518"
+    },
+    {
+      "path": "test/reference/upstream/jstar/token_map.rs",
+      "source_path": "src/jstar/token_map.rs",
+      "source_blob_sha1": "06d0595e75a0ca46435f07357bf385e25a88fb10",
+      "transformations": [
+        "ASCII punctuation in comments",
+        "FNV-1a substitution matching the port's documented hash convention"
+      ],
+      "sha256": "b552db1cf30a9bc1c5afc9b2f49143f37c464102fd7b4197555916d68f396262"
+    },
+    {
+      "path": "test/reference/upstream/jstar/parser.rs",
+      "source_path": "src/jstar/parser.rs",
+      "source_blob_sha1": "63f2df862d11973fb6cc3bacb227d4bef8331a8d",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "c141e9f10b504a98a425868a3d79ab1ba1e84417c73268e8dc91f55379ea4517"
+    },
+    {
+      "path": "test/reference/upstream/jstar/typechecker.rs",
+      "source_path": "src/jstar/typechecker.rs",
+      "source_blob_sha1": "d35002a9fdc42f5bbbbde41bb1465c095678a5a8",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "eb7d428433b04931e56e135d55bb450ac5c76444fcfda0a5985c39d9b3974075"
+    },
+    {
+      "path": "test/reference/upstream/jstar/mod.rs",
+      "source_path": "src/jstar/mod.rs",
+      "source_blob_sha1": "5f5e474d85c29b1fbabc266c713e4790db8ca17e",
+      "transformations": [
+        "Only tokenizer, comment stripping, and hexadecimal preprocessing functions",
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "5b35a47a55a6c56c072fae1689aae6195c73831d9ce80911fb568c4e9dfda86f"
+    },
+    {
+      "path": "test/reference/LICENSE",
+      "source_path": "LICENSE",
+      "source_blob_sha1": "0f4cf563a173ea8d9cd159c09282c96765a10d55",
+      "transformations": [],
+      "sha256": "14c6137f632091c543d91ad3b117aebf06bd43d20bc48d6201702009548f2c6d"
+    },
+    {
+      "path": "morphlex-src/lexer.rs",
+      "source_path": "src/lexer.rs",
+      "source_blob_sha1": "b04406915f3bc622f22749fceda0908cfd985107",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "77681ffce5aa7653608e9348786ad2c261c2e9abda83e08459c1054451061456"
+    },
+    {
+      "path": "morphlex-src/morphology.rs",
+      "source_path": "src/morphology.rs",
+      "source_blob_sha1": "f0e4f2ac2901ffb0d3efb507f6ed45fcd26422c1",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "c7ad49fbc11b3c64b28c6a9959338091abc5a7ff3b6a6a7512ca8e4531c8509d"
+    },
+    {
+      "path": "morphlex-src/semantics.rs",
+      "source_path": "src/semantics.rs",
+      "source_blob_sha1": "95cd480a2b60f23c3343b66a2fbd6e5e579e417b",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "c878d2bbffa727ba79331418d7727fbf70db1383ad706b483b59827c94801d05"
+    },
+    {
+      "path": "morphlex-src/jstar-mod.rs",
+      "source_path": "src/jstar/mod.rs",
+      "source_blob_sha1": "5f5e474d85c29b1fbabc266c713e4790db8ca17e",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "eda2bdaa678e2ff7feda2422eb6d8a0eaf3b2ba76245557b591ef66d6b7ae4a0"
+    }
+  ]
+}
