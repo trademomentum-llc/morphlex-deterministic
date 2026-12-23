@@ -1,6 +1,27 @@
 # Morphlex -> JStar Compiler Pipeline
 ## Complete Grounding Document
 
+Current scope is defined by Requirements.md and its amendments. This document
+describes the historical upstream pipeline. The new assembly bootstrap targets
+both ARM64/macOS and x86-64, with self-hosting and systems programming as the
+goal. The full NLP bridge and external integrations remain deferred.
+
+The current native path is raw Jasterish -> typed AST -> straight-line IR ->
+ARM64/x86-64 machine function -> Mach-O/ELF executable. Packaging is implemented
+in assembly (`jstar_macho_arm64.s`, `jstar_elf_x86_64.s`); the Mach-O path also
+computes its own ad-hoc code signature with `sha256_arm64.inc`. See README.md
+for commands and AMEND-003 for the startup profiles and verification limits.
+`jasterish.s` now combines those paths in one ARM64-hosted assembly CLI, sharing
+the frontend/IR and selecting the backend at runtime. AMEND-004 defines its
+source-file input, target selection, and atomic executable-output contract.
+AMEND-005 extends this path with IR v2 locals, scalar snapshots, typed loads/stores,
+indexed buffers, and checked local pointers. The frontend remains unchanged;
+`jstar_memory_ir.inc` and the two `jstar_memory_*64.inc` backends implement it.
+AMEND-006 adds structured IR v3 with immediate returns, branch fixups, native
+functions and bounded recursion. `jstar_flow_ir.inc`, `jstar_flow_codegen.inc`,
+and the two target flow includes implement this stage; the raw frontend remains
+unchanged. Legacy straight-line IR is retained where its tail-return form suffices.
+
 **Source:** https://github.com/trademomentum-llc/apps (master branch)
 
 ---

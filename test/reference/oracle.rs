@@ -3,6 +3,8 @@
 
 #[path = "upstream/ast.rs"]
 mod ast;
+#[path = "upstream/jstar/ir.rs"]
+mod ir;
 #[path = "upstream/jstar/mod.rs"]
 mod jstar;
 #[path = "../../morphlex-src/lexer.rs"]
@@ -18,6 +20,8 @@ mod vectorizer;
 
 use jstar::grammar::*;
 use jstar::token_map::*;
+use jstar::{grammar, token_map};
+use std::fmt::Write as _;
 use std::io::Read;
 use types::*;
 
@@ -315,6 +319,81 @@ fn typed_statement(value: &TypedStatement, depth: usize) {
     }
 }
 
+fn ir_value(value: &ir::IrValue) -> Result<String, Box<dyn std::error::Error>> {
+    match value {
+        ir::IrValue::Imm(n) => Ok(format!("i:{n}")),
+        ir::IrValue::Reg(n) => Ok(format!("r:{n}")),
+        _ => Err("value outside IR v1 dump contract".into()),
+    }
+}
+
+fn ir_dump(program: &ir::IrProgram) -> Result<String, Box<dyn std::error::Error>> {
+    if program.functions.len() != 1
+        || !program.string_data.is_empty()
+        || !program.global_data.is_empty()
+        || !program.global_vars.is_empty()
+        || !program.global_vregs.is_empty()
+    {
+        return Err("program outside IR v1 dump contract".into());
+    }
+    let function = &program.functions[0];
+    if function.name != "_start"
+        || function.blocks.len() != 1
+        || function.param_count != 0
+        || !function.param_vregs.is_empty()
+        || function.blocks[0].label != "entry"
+    {
+        return Err("function outside IR v1 dump contract".into());
+    }
+    let mut dump = String::from("irprogram v=1\n");
+    writeln!(
+        dump,
+        "function _start ret={} next={}",
+        type_code(function.return_type),
+        function.next_vreg
+    )?;
+    dump.push_str("block entry\n");
+    let block = &function.blocks[0];
+    for instruction in &block.instructions {
+        match instruction {
+            ir::IrInst::BinOp {
+                dest,
+                op,
+                lhs,
+                rhs,
+                ty,
+            } if (*op as u8) <= 3 => {
+                writeln!(
+                    dump,
+                    "bin dest={dest} op={:02x} ty={} lhs={} rhs={}",
+                    *op as u8,
+                    type_code(*ty),
+                    ir_value(lhs)?,
+                    ir_value(rhs)?
+                )?;
+            }
+            ir::IrInst::UnaryOp { dest, op, src, ty } if *op == ir::IrUnaryOp::Neg => {
+                writeln!(
+                    dump,
+                    "un dest={dest} op={:02x} ty={} src={}",
+                    *op as u8,
+                    type_code(*ty),
+                    ir_value(src)?
+                )?;
+            }
+            ir::IrInst::Nop => dump.push_str("nop\n"),
+            _ => return Err("instruction outside IR v1 dump contract".into()),
+        }
+    }
+    match &block.terminator {
+        ir::Terminator::Return(Some(value)) => writeln!(dump, "return {}", ir_value(value)?)?,
+        ir::Terminator::Return(None) => dump.push_str("return -\n"),
+        ir::Terminator::Halt(ir::IrValue::Imm(0)) => dump.push_str("halt i:0\n"),
+        _ => return Err("terminator outside IR v1 dump contract".into()),
+    }
+    Ok(dump)
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mode = std::env::args().nth(1).ok_or("missing mode")?;
     let mut source = String::new();
@@ -363,6 +442,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             for value in &jstar::typechecker::check(&program)?.statements {
                 typed_statement(value, 1);
             }
+        }
+        "ir" => {
+            let typed = jstar::typechecker::check(&program)?;
+            print!("{}", ir_dump(&ir::lower(&typed)?)?);
         }
         _ => return Err(format!("unknown mode: {mode}").into()),
     }

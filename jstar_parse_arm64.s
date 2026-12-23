@@ -1124,8 +1124,7 @@ _main:
     adrp x1, input_buf@PAGE
     add x1, x1, input_buf@PAGEOFF
     mov x2, INPUT_BUF_SIZE
-    mov x16, #3                     // SYS_read
-    svc #0x80
+    bl mlx_read_once
 
     // init token array cursor
     adrp x1, tok_array@PAGE
@@ -2703,8 +2702,9 @@ run_parser:
     add x1, x1, out_buf@PAGEOFF
     sub x2, x21, x1
     mov x0, #1
-    mov x16, #4                     // SYS_write
-    svc #0x80
+    bl mlx_write_all
     mov x0, #0
     mov x16, #1                     // SYS_exit
     svc #0x80
+
+.include "native_io.inc"

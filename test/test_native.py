@@ -24,6 +24,14 @@ class NativeStages(unittest.TestCase):
 
     def compare(self, mode, source):
         type(self).comparisons += 1
+        if mode == "ir":
+            import memory_support as memory
+            import flow_support
+            statements = memory.typed_statements(self.output, source)
+            if flow_support.required(statements):
+                actual = native.execute([str(self.output / native.STAGES[mode])], source)
+                self.assertEqual(actual, flow_support.Program(statements).dump())
+                return actual
         return native.compare(
             [str(self.output / native.STAGES[mode])],
             [str(self.output / "reference-oracle"), mode], source,
@@ -38,7 +46,7 @@ class NativeStages(unittest.TestCase):
     @case("MLX-REF-001", "MLX-R3")
     def test_upstream_reference_unit_tests(self):
         result = native.checked([str(self.output / "reference-tests"), "--quiet"])
-        self.assertIn("55 passed; 0 failed; 0 ignored", result)
+        self.assertIn("65 passed; 0 failed; 0 ignored", result)
 
     @case("MLX-REF-002", "MLX-R3")
     def test_reference_provenance(self):
@@ -170,6 +178,228 @@ class NativeStages(unittest.TestCase):
             "they have been doing the work", "up down out off", "buffer counter result",
         ])
 
+    @case("MLX-MORPH-003", "MLX-R2")
+    def test_apostrophe_then_hyphen_matches_reference(self):
+        self.corpus(["morphology"], [
+            "don't-run", "DON'T-RUN", "cat'-dog", "cat'-", "cat'--dog",
+            "don't-", "don't-!", "don't--run", "don't-run-again",
+            "don't-run's", "cat'", "don't", "cat-", "well-known",
+            "the cat'-dog and don't-run quickly", "cat' dog", "cat'!",
+        ])
+
+    @case("MLX-MORPH-004", "MLX-R2")
+    def test_long_clitic_keeps_suffix_and_contraction_flags(self):
+        for length in [1, 2, 253, 254, 255, 256, 257, 510, 511, 512, 513, 1023]:
+            with self.subTest(clitic_length=length):
+                output = self.compare("morphology", "cat'" + "a" * length)
+                self.assertEqual(len(output.splitlines()), 1)
+                self.assertEqual(int(output.strip().split(":")[-1], 16), 0x12)
+
+    @case("MLX-MORPH-005", "MLX-R2")
+    def test_token_capacity_is_not_successful_truncation(self):
+        # Whitespace occupies a token slot: these exercise 65534/65535/65536.
+        for source, words in [("cat " * 32767, 32767),
+                              ("cat " * 32767 + "cat", 32768),
+                              ("cat " * 32768, 32768)]:
+            with self.subTest(tokens=words * 2 - int(not source.endswith(" "))):
+                self.assertEqual(len(self.compare("morphology", source).splitlines()), words)
+        for source in ["cat " * 32768 + "cat", "cat " * 32769, "cat " * 40000]:
+            with self.subTest(input_bytes=len(source)):
+                with tempfile.TemporaryFile() as stdin:
+                    stdin.write(source.encode("ascii"))
+                    stdin.seek(0)
+                    result = subprocess.run([str(self.output / native.STAGES["morphology"])],
+                                            stdin=stdin, capture_output=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn(b"token capacity exceeded", result.stderr)
+
+    @case("MLX-MORPH-006", "MLX-R2")
+    def test_word_endings_at_input_byte_limit(self):
+        self.corpus(["morphology"], [
+            "z" * 262143, "z" * 262144, "z" * 262143 + "'",
+            "z" * 262142 + "'-", "z" * 262142 + "'t",
+        ])
+
+    @case("MLX-IO-001", "MLX-R2")
+    def test_closed_stdin_fails_without_fabricated_output(self):
+        for mode, name in native.STAGES.items():
+            with self.subTest(mode=mode):
+                result = subprocess.run([str(self.output / name)], capture_output=True,
+                                        preexec_fn=lambda: os.close(0), timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn(b"stdin read failed", result.stderr)
+
+    @case("MLX-IO-002", "MLX-R2")
+    def test_closed_stdout_cannot_report_success(self):
+        for mode, name in native.STAGES.items():
+            with self.subTest(mode=mode), tempfile.TemporaryFile() as stdin:
+                stdin.write(b"return 42")
+                stdin.seek(0)
+                result = subprocess.run([str(self.output / name)], stdin=stdin,
+                                        capture_output=True, preexec_fn=lambda: os.close(1),
+                                        timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn(b"stdout write failed", result.stderr)
+
+    @case("MLX-IO-003", "MLX-R2")
+    def test_interrupted_and_partial_io_obeys_syscall_contract(self):
+        for scenario, expected in [("read_interrupt", "abc"), ("read_eof", ""),
+                                   ("write_interrupt_partial", "abcdef"), ("write_empty", "")]:
+            with self.subTest(scenario=scenario):
+                self.assertEqual(native.execute([str(self.output / f"io-{scenario}")],
+                                                "abcdefgh"), expected)
+
+    @case("MLX-IO-004", "MLX-R2")
+    def test_io_failure_after_retry_or_partial_output_is_not_success(self):
+        for scenario, output, diagnostic in [
+            ("read_error", b"", b"stdin read failed"),
+            ("write_zero", b"", b"stdout write failed"),
+            ("write_partial_error", b"ab", b"stdout write failed"),
+        ]:
+            with self.subTest(scenario=scenario):
+                command = [str(self.output / f"io-{scenario}")]
+                result = subprocess.run(command, input=b"abcdefgh", capture_output=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, output)
+                self.assertIn(diagnostic, result.stderr)
+                with self.assertRaisesRegex(AssertionError, "exited 2"):
+                    native.execute(command, "abcdefgh")
+
+    @case("MLX-IR-001", "MLX-R7")
+    def test_ir_explicit_return_and_empty_goldens(self):
+        header = "irprogram v=1\nfunction _start ret=03 next=0\nblock entry\n"
+        for source, terminator in [("", "halt i:0"), ("return", "return -"),
+                                   ("return 42", "return i:42"),
+                                   ("return -9223372036854775808", "return i:-9223372036854775808"),
+                                   ("return 9223372036854775807", "return i:9223372036854775807"),
+                                   ("return it", "return i:0")]:
+            with self.subTest(source=source):
+                self.assertEqual(self.compare("ir", source), header + terminator + "\n")
+
+    @case("MLX-IR-002", "MLX-R7")
+    def test_ir_arithmetic_opcodes_and_types(self):
+        for opcode, word in enumerate(["add", "subtract", "multiply", "divide"]):
+            with self.subTest(word=word):
+                expected = ("irprogram v=1\nfunction _start ret=03 next=1\nblock entry\n"
+                            f"bin dest=0 op={opcode:02x} ty=01 lhs=i:6 rhs=i:2\nreturn r:0\n")
+                self.assertEqual(self.compare("ir", f"{word} 6 2 return it"), expected)
+        for opcode, word in enumerate(["negate"]):
+            with self.subTest(word=word):
+                expected = ("irprogram v=1\nfunction _start ret=03 next=1\nblock entry\n"
+                            f"un dest=0 op={opcode:02x} ty=01 src=i:6\nreturn r:0\n")
+                self.assertEqual(self.compare("ir", f"{word} 6 return it"), expected)
+        self.corpus(["ir"], [f"add {n} 1 return it" for n in
+                            ["-129", "-128", "127", "128", "32767", "32768",
+                             "2147483647", "2147483648", "0xffffffffffffffff"]])
+
+    @case("MLX-IR-003", "MLX-R7")
+    def test_ir_implicit_results_missing_operands_and_return_order(self):
+        self.corpus(["ir"], [
+            "add 1 2 multiply it 3 subtract that 2 return it",
+            "add it that return it", "add return it", "add 7 return it",
+            "negate return it", "end", "end return it", "with", "to",
+            "add 1 2 end return that", "add 1 2 3 return it",
+            "return 1 return 2", "return 1 add 2 3", "return add 2 3",
+            "add 1 2 return it add 3 4", "return 0 # tail\n",
+        ])
+
+    @case("MLX-IR-004", "MLX-R8")
+    def test_ir_unsupported_constructs_fail_without_partial_dump(self):
+        sources = [
+            "global integer counter", "float counter", "global array 4 data",
+            "if store 1 into missing return 2 end", "while print 1 return 3 end",
+            "define f with float value return 1 end", 'inline "mov x0, #1"',
+            "return unknown", 'return "hello"', "return register x0",
+            "return argument 0", "add 1 into counter", "print 1", "load 1",
+            "store 1 into counter", "else return 1 end", "compare 1",
+            'add 1 2 "ignored beyond arity"', 'print "ignored operand"',
+            "modulo 6 2", "not 1", "double counter",
+        ]
+        for source in sources:
+            with self.subTest(source=source):
+                # Prefix proves failure cannot leak an earlier valid IR dump.
+                result = subprocess.run([str(self.output / native.STAGES["ir"])],
+                                        input=("add 1 2 " + source).encode(),
+                                        capture_output=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, b"")
+                self.assertRegex(result.stderr, b"unsupported construct in IR v1|invalid local memory construct|invalid control flow or function")
+
+    @case("MLX-IR-005", "MLX-R8")
+    def test_ir_instruction_capacity_boundary(self):
+        samples = [("add " * count, count, count) for count in [4095, 4096]]
+        samples += [("end " * count, count, 0) for count in [4095, 4096]]
+        samples += [("add end " * 2047 + "add ", 4095, 2048),
+                    ("add end " * 2048, 4096, 2048)]
+        for source, count, vregs in samples:
+            with self.subTest(count=count, vregs=vregs):
+                dump = self.compare("ir", source + "return it")
+                lines = dump.splitlines()
+                self.assertEqual(sum(line.startswith("bin ") or line == "nop" for line in lines), count)
+                self.assertEqual(lines[1], f"function _start ret=03 next={vregs}")
+                self.assertEqual(lines[-1], f"return r:{vregs - 1}" if vregs else "return i:0")
+        for source in [b"add " * 4097, b"end " * 4097, b"add end " * 2048 + b"end "]:
+            with self.subTest(prefix=source[:12]), tempfile.TemporaryFile() as stdin:
+                stdin.write(source)
+                stdin.seek(0)
+                result = subprocess.run([str(self.output / native.STAGES["ir"])],
+                                        stdin=stdin, capture_output=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn(b"IR instruction capacity exceeded", result.stderr)
+
+    @case("MLX-IR-006", "MLX-R9")
+    def test_ir_register_structure_and_determinism(self):
+        generator = random.Random(240915)
+        for _ in range(20):
+            statements = []
+            for _ in range(20):
+                op = generator.choice(["add", "subtract", "multiply", "divide"])
+                lhs = generator.choice(["it", "that", str(generator.randrange(-100, 101))])
+                statements.append(f"{op} {lhs} {generator.randrange(1, 20)}")
+            source = " ".join(statements) + " return it"
+            dump = self.compare("ir", source)
+            self.assertEqual(native.execute([str(self.output / native.STAGES["ir"])], source), dump)
+            lines = dump.splitlines()
+            self.assertEqual(lines[:3], ["irprogram v=1", "function _start ret=03 next=20", "block entry"])
+            defined = set()
+            for line in lines[3:-1]:
+                match = re.fullmatch(r"bin dest=(\d+) op=0[0-3] ty=0[0-8] lhs=([ir]:-?\d+) rhs=([ir]:-?\d+)", line)
+                self.assertIsNotNone(match, line)
+                dest = int(match[1])
+                for operand in [match[2], match[3]]:
+                    if operand.startswith("r:"):
+                        self.assertIn(int(operand[2:]), defined)
+                self.assertEqual(dest, len(defined))
+                defined.add(dest)
+            self.assertEqual(lines[-1], "return r:19")
+
+    @case("MLX-IO-005", "MLX-R2")
+    def test_closed_stderr_does_not_hide_or_loop_on_io_error(self):
+        def close_input_and_diagnostics():
+            os.close(0)
+            os.close(2)
+
+        def close_output_and_diagnostics():
+            os.close(1)
+            os.close(2)
+
+        for mode, name in native.STAGES.items():
+            for close_descriptors in [close_input_and_diagnostics, close_output_and_diagnostics]:
+                with self.subTest(mode=mode, descriptors=close_descriptors.__name__):
+                    with tempfile.TemporaryFile() as stdin:
+                        stdin.write(b"return 42")
+                        stdin.seek(0)
+                        result = subprocess.run([str(self.output / name)], stdin=stdin,
+                                                capture_output=True, preexec_fn=close_descriptors,
+                                                timeout=5)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, b"")
+                    self.assertEqual(result.stderr, b"")
+
     @case("MLX-STRESS-001", "MLX-R2")
     def test_deterministic_mixed_token_corpus(self):
         generator = random.Random(81234)
@@ -274,6 +504,32 @@ class VerificationFailures(unittest.TestCase):
                 evidence = json.loads(report.read_text())
                 self.assertEqual(evidence["status"], "fail")
                 self.assertIn("setup_error", evidence)
+
+    @case("MLX-GATE-011", "MLX-R4")
+    def test_toolchain_metadata_preserves_multicall_symlink_dispatch(self):
+        # rustup-style launchers choose the requested tool from argv[0].
+        # Execute real symlinks to a fixture dispatcher, not a subprocess mock.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dispatcher = root / "tool-proxy"
+            dispatcher.write_text(
+                "#!/bin/sh\n"
+                'case "${0##*/}" in\n'
+                '  as|ld|clang|rustc|rustfmt) printf "fixture-%s\\n" "${0##*/}" ;;\n'
+                "  *) exit 64 ;;\n"
+                "esac\n"
+            )
+            dispatcher.chmod(0o755)
+            names = ["as", "ld", "clang", "rustc", "rustfmt"]
+            for name in names:
+                (root / name).symlink_to(dispatcher)
+            with patch.object(native.shutil, "which", side_effect=lambda name: str(root / name)):
+                try:
+                    identity = native.toolchain_identity()
+                except subprocess.CalledProcessError as error:
+                    self.fail(f"Tool metadata bypassed the named launcher: {error}")
+            for name in names:
+                self.assertEqual(identity["tools"][name]["version"], "fixture-" + name)
 
 
 def serial_output(statuses):

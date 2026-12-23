@@ -3714,6 +3714,11 @@ run_pipeline:
     mov x0, x19
     bl c_check_program              // typechecker::check -- in-place, infallible
 
+.ifdef MLX_EMIT_IR
+    mov x0, x19
+    b run_ir                       // alternate downstream stage; never returns
+.endif
+
     // emit: x21 = out cursor, x20 = depth
     adrp x21, out_buf@PAGE
     add x21, x21, out_buf@PAGEOFF
@@ -3733,14 +3738,16 @@ run_pipeline:
     add x1, x1, out_buf@PAGEOFF
     mov x2, x21
     sub x2, x2, x1
-    mov x16, #4                     // SYS_write
-    svc #0x80
+    bl mlx_write_all
     mov x0, #0
     mov x16, #1                     // SYS_exit
     svc #0x80
 .global _main
 .align 4
 _main:
+.ifdef MLX_CLI
+    b cli_main
+.endif
     stp x29, x30, [sp, #-16]!
     mov x29, sp
     stp x19, x20, [sp, #-16]!
@@ -3752,9 +3759,9 @@ _main:
     adrp x1, input_buf@PAGE
     add x1, x1, input_buf@PAGEOFF
     mov x2, INPUT_BUF_SIZE
-    mov x16, #3                     // SYS_read
-    svc #0x80
+    bl mlx_read_once
 
+typed_input_ready:
     // init token array cursor
     adrp x1, tok_array@PAGE
     add x1, x1, tok_array@PAGEOFF
@@ -3864,3 +3871,5 @@ _main:
     sub x1, x19, x21
     bl emit_string
 92: bl run_pipeline                   // never returns (writes dump, exits)
+
+.include "native_io.inc"

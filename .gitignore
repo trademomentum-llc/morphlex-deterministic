@@ -8,3 +8,5 @@ __pycache__/
 /jstar_raw_arm64
 /jstar_parse_arm64
 /jstar_typed_arm64
+/jstar_ir_arm64
+/Morphlex-GitHub-Source.zip

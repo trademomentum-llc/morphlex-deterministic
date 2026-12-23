@@ -1,0 +1,12 @@
+# Local variables and a byte buffer; the program exits with status 42.
+integer counter
+byte buffer 4
+long pointer
+store 40 into counter
+add counter 2
+store it into counter
+addressof buffer
+store it into pointer
+store byte counter through pointer at 2
+load byte through pointer at 2
+return it

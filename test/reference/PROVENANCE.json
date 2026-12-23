@@ -121,6 +121,15 @@
         "ASCII punctuation in comments"
       ],
       "sha256": "eda2bdaa678e2ff7feda2422eb6d8a0eaf3b2ba76245557b591ef66d6b7ae4a0"
+    },
+    {
+      "path": "test/reference/upstream/jstar/ir.rs",
+      "source_path": "src/jstar/ir.rs",
+      "source_blob_sha1": "3fec5c4b6431e812d7d47df6080114c071ff0571",
+      "transformations": [
+        "ASCII punctuation in comments"
+      ],
+      "sha256": "91322940c908485238b1007bcae848e22c070c15481fadb8699da4492fa01875"
     }
   ]
 }
