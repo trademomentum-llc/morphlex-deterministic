@@ -22,7 +22,7 @@ def fingerprints():
                           {".git", ".build", "test-reports", "__pycache__"}]
         for name in files:
             path = Path(root) / name
-            if path.suffix in {".s", ".rs", ".py", ".md", ".json", ".sh"} or name in {
+            if path.suffix in {".s", ".inc", ".rs", ".jstr", ".py", ".md", ".json", ".sh"} or name in {
                 "Makefile", ".gitignore", ".semgrepignore", "LICENSE",
             }:
                 result[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -52,10 +52,20 @@ def main(argv=None):
         from case_catalog import catalog, enumerate_cases, validate_source
         import native_support as native
         import test_native
+        import codegen_support as codegen
+        import test_codegen
+        import package_support as packaging
+        import test_package
+        import cli_support as cli
+        import test_cli
+        import test_memory
+        import test_flow
 
         source_checks(validate_source, native)
         suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(cls)
-                                   for cls in test_native.CLASSES)
+                                   for cls in (*test_native.CLASSES, test_codegen.Codegen,
+                                               test_package.Packaging, test_cli.CompilerCLI,
+                                               test_memory.Memory, test_flow.ControlFlow))
         rows = catalog(suite)
         (report_dir / "cases.json").write_text(json.dumps(rows, indent=2) + "\n")
         if args.list:
@@ -70,11 +80,35 @@ def main(argv=None):
         report["cases"] = catalog(suite)
         with tempfile.TemporaryDirectory(prefix="morphlex-verify-") as directory:
             test_native.NativeStages.output = Path(directory)
+            test_codegen.Codegen.output = Path(directory)
+            test_package.Packaging.output = Path(directory)
+            test_cli.CompilerCLI.output = Path(directory)
+            test_memory.Memory.output = Path(directory)
+            test_flow.ControlFlow.output = Path(directory)
+            report["toolchain"] = native.toolchain_identity()
             native.build(Path(directory))
+            report["execution_environment"] = codegen.prepare(Path(directory))
+            packaging.prepare(Path(directory))
+            cli.prepare(Path(directory))
             result = unittest.TextTestRunner(verbosity=2).run(suite)
         report.update({"tests_run": result.testsRun, "failures": len(result.failures),
                        "errors": len(result.errors), "skipped": len(result.skipped),
                        "comparisons": test_native.NativeStages.comparisons,
+                       "codegen_byte_comparisons": test_codegen.Codegen.comparisons,
+                       "codegen_executions": test_codegen.Codegen.executions,
+                       "packaging_comparisons": test_package.Packaging.comparisons,
+                       "packaging_executions": test_package.Packaging.executions,
+                       "sha256_vectors": test_package.Packaging.hash_vectors,
+                       "flow_ir_comparisons": test_flow.ControlFlow.ir_comparisons,
+                       "flow_byte_comparisons": test_flow.ControlFlow.comparisons,
+                       "flow_executions": test_flow.ControlFlow.executions,
+                       "flow_cli_executions": test_flow.ControlFlow.cli_executions,
+                       "memory_ir_comparisons": test_memory.Memory.ir_comparisons,
+                       "memory_byte_comparisons": test_memory.Memory.comparisons,
+                       "memory_executions": test_memory.Memory.executions,
+                       "memory_cli_executions": test_memory.Memory.cli_executions,
+                       "cli_comparisons": test_cli.CompilerCLI.comparisons,
+                       "cli_executions": test_cli.CompilerCLI.executions,
                        "details": [(test.id(), error) for test, error in result.failures + result.errors]})
         after = fingerprints()
         report["fingerprints_unchanged"] = before == after

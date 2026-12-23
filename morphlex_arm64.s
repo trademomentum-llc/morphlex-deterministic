@@ -963,13 +963,14 @@ lex_word:
     bl consume_while
     mov x21, x0
     mov w22, TOKEN_CONTRACTION
-    b 6f
+    b 2f
 
 3:  // Apostrophe at end -- include it in word
     add x21, x21, #1
-    b 6f
 
 2:  // Check for hyphenated: '-' followed by letters
+    cmp x21, x20
+    b.ge 6f
     ldrb w3, [x19, x21]
     cmp w3, #'-'
     b.ne 6f                         // not hyphen -> done
@@ -1037,7 +1038,7 @@ _lex:
 1:  cmp x22, x20                    // while index < length
     b.ge 9f
     cmp x23, MAX_TOKENS             // token buffer full?
-    b.ge 9f
+    b.ge mlx_capacity_error         // input remains: never return a partial lex
 
     ldrb w4, [x19, x22]             // peek char
 
@@ -1357,7 +1358,7 @@ infer_pos:
 //   +0  lexeme ptr (8)      +8  lexeme len (8)
 //   +16 lemma ptr (8)       +24 lemma len (8)
 //   +32 pos (1)             +33 prefix_len (1)
-//   +34 suffix_len (1)      +35 token kind (1)
+//   +34 has_suffix (1)      +35 token kind (1)
 //   +36 suffix class flag (2)
 //   +38 root count (2)
 //
@@ -1413,7 +1414,9 @@ build_wordinfo:
     sub x1, x1, x0                  // remainder len
     add x0, x27, x0                 // remainder ptr
     bl strip_suffix                 // x0 = sfx len, x1 = root len, w2 = pos, w6 = class flag
-    strb w0, [x22, #34]
+    cmp x0, #0
+    cset w3, ne
+    strb w3, [x22, #34]             // only presence is needed by vectorize_all
     strh w6, [x22, #36]
     mov w7, w2                      // pos (or 0xFF)
     str x1, [x22, #24]              // lemma len = root len
@@ -1453,8 +1456,8 @@ build_wordinfo:
     b 31b
 32: mov w0, #0
     strb w0, [x22, #33]             // no prefix
-    sub w6, w28, w5
-    strb w6, [x22, #34]             // suffix = apostrophe + clitic
+    mov w6, #1
+    strb w6, [x22, #34]             // suffix present regardless of clitic length
     strh w0, [x22, #36]             // class flag 0
     str x27, [x22, #16]             // lemma ptr = base (contiguous in input)
     str x5, [x22, #24]              // lemma len = base len
@@ -2129,7 +2132,7 @@ vectorize_all:
     // -- morph flags (Rust: pack_morph_flags) --
     ldr x3, [sp]
     ldrb w4, [x3, #33]              // prefix len
-    ldrb w5, [x3, #34]              // suffix len
+    ldrb w5, [x3, #34]              // suffix present
     ldrh w6, [x3, #36]              // suffix class flag
     ldrb w7, [x3, #35]              // token kind
     mov w1, #0                      // flags
@@ -2235,8 +2238,7 @@ print_hex:
     strb w0, [x1]
     mov x0, #1                      // stdout
     mov x2, #1                      // length
-    mov x16, #4                     // SYS_write
-    svc #0x80
+    bl mlx_write_all
     subs w20, w20, #1
     b.ne 1b
 
@@ -2262,8 +2264,7 @@ _main:
     adrp x1, input_buf@PAGE
     add x1, x1, input_buf@PAGEOFF
     mov x2, INPUT_BUF_SIZE
-    mov x16, #3                     // SYS_read
-    svc #0x80
+    bl mlx_read_once
     adrp x1, input_len@PAGE
     add x1, x1, input_len@PAGEOFF
     str x0, [x1]
@@ -2329,8 +2330,7 @@ _main:
     adrp x1, colon@PAGE
     add x1, x1, colon@PAGEOFF
     mov x2, #1
-    mov x16, #4                     // SYS_write
-    svc #0x80
+    bl mlx_write_all
 
     // Print lemma_id
     ldr w0, [x19, #4]
@@ -2339,8 +2339,7 @@ _main:
     adrp x1, colon@PAGE
     add x1, x1, colon@PAGEOFF
     mov x2, #1
-    mov x16, #4                     // SYS_write
-    svc #0x80
+    bl mlx_write_all
 
     // Print pos
     ldrb w0, [x19, #8]
@@ -2349,8 +2348,7 @@ _main:
     adrp x1, colon@PAGE
     add x1, x1, colon@PAGEOFF
     mov x2, #1
-    mov x16, #4                     // SYS_write
-    svc #0x80
+    bl mlx_write_all
 
     // Print role
     ldrb w0, [x19, #9]
@@ -2359,8 +2357,7 @@ _main:
     adrp x1, colon@PAGE
     add x1, x1, colon@PAGEOFF
     mov x2, #1
-    mov x16, #4                     // SYS_write
-    svc #0x80
+    bl mlx_write_all
 
     // Print morph
     ldrh w0, [x19, #10]
@@ -2369,8 +2366,7 @@ _main:
     adrp x1, newline@PAGE
     add x1, x1, newline@PAGEOFF
     mov x2, #1
-    mov x16, #4                     // SYS_write
-    svc #0x80
+    bl mlx_write_all
 
     add x19, x19, VECTOR_SIZE
     add x21, x21, #1
@@ -2399,3 +2395,5 @@ rc_ize:  .ascii "ize"
 rc_able: .ascii "able"
 rc_ful:  .ascii "ful"
 rc_less: .ascii "less"
+
+.include "native_io.inc"

@@ -306,9 +306,7 @@ print_char:
     strb w0, [x1]
     mov x0, #1
     mov x2, #1
-    mov x16, #4                     // SYS_write
-    svc #0x80
-    ret
+    b mlx_write_all                // tail call preserves print_char's caller LR
 
 // ===============================================================================
 // print_hex -- print a 32-bit value as 8 hex digits
@@ -337,8 +335,7 @@ print_hex:
     adrp x1, hex_char@PAGE
     add x1, x1, hex_char@PAGEOFF
     mov x2, #1
-    mov x16, #4
-    svc #0x80
+    bl mlx_write_all
     subs w20, w20, #1
     b.ne 1b
 
@@ -764,8 +761,7 @@ _main:
     adrp x1, input_buf@PAGE
     add x1, x1, input_buf@PAGEOFF
     mov x2, INPUT_BUF_SIZE
-    mov x16, #3                     // SYS_read
-    svc #0x80
+    bl mlx_read_once
 
     adrp x19, input_buf@PAGE
     add x19, x19, input_buf@PAGEOFF // cursor
@@ -864,3 +860,5 @@ _main:
 92: mov x0, #0
     mov x16, #1                     // SYS_exit
     svc #0x80
+
+.include "native_io.inc"

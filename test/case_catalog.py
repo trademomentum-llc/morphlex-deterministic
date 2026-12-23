@@ -41,7 +41,7 @@ def catalog(suite):
         criterion = getattr(method, "criterion", None)
         if not identity or not re.fullmatch(r"MLX-[A-Z]+-\d{3}", identity):
             raise ValueError(f"Missing or invalid case ID: {test.id()}")
-        if not criterion or not re.fullmatch(r"MLX-R[1-6]", criterion):
+        if not criterion or not re.fullmatch(r"MLX-R(?:[1-9]|1[0-9]|2[0-9]|3[0-4])", criterion):
             raise ValueError(f"Missing or invalid criterion: {test.id()}")
         if identity in identities or test.id() in definitions:
             raise ValueError(f"Duplicate case: {identity} / {test.id()}")

@@ -1,0 +1,16 @@
+# Sum 1 through 6 in a function, then double it: exit status 42.
+define sum with long limit
+    a long total
+    a long index
+    while less index limit
+        add index 1
+        store it into index
+        add total index
+        store it into total
+    end
+    return total
+end
+
+call sum 6
+multiply it 2
+return it
