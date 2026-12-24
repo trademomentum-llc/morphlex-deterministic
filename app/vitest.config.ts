@@ -16,5 +16,10 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["server/**/*.test.ts", "server/**/*.spec.ts", "contracts/**/*.test.ts", "contracts/**/*.spec.ts"],
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "cobertura"],
+      reportsDirectory: "coverage",
+    },
   },
 });
