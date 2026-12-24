@@ -12,7 +12,12 @@ function ScrollManager() {
   useEffect(() => {
     if (location.hash) {
       const frame = window.requestAnimationFrame(() => {
-        document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        try {
+          const id = decodeURIComponent(location.hash.slice(1));
+          document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch {
+          // Malformed percent escapes and text fragments have no anchor target.
+        }
       });
       return () => window.cancelAnimationFrame(frame);
     }

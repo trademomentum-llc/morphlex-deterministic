@@ -36,36 +36,35 @@ const LOG_MAX_BYTES = 8 * 1024 * 1024;
 let bytesWritten = 0;
 let sizeKnown = false;
 
+function ownedByCurrentUser(stats: fs.Stats): boolean {
+  return typeof process.getuid !== "function" || stats.uid === process.getuid();
+}
+
 // enforceBudget truncates the file once it exceeds LOG_MAX_BYTES. Doing it here
 // (on the write path) rather than with a timer keeps the bound independent of
 // whether anything else in the process is still alive — the failure mode being
 // guarded is a runaway writer, which by definition keeps calling in.
-function enforceBudget(lineLength: number): void {
+function enforceBudget(fd: number, initialSize: number, lineLength: number): void {
   if (!sizeKnown) {
-    try {
-      bytesWritten = fs.statSync(LOG_FILE).size;
-    } catch {
-      bytesWritten = 0;
-    }
+    bytesWritten = initialSize;
     sizeKnown = true;
   }
   if (bytesWritten + lineLength <= LOG_MAX_BYTES) return;
+  const marker = JSON.stringify({
+    ts: new Date().toISOString(),
+    level: "warn",
+    msg: "app.log exceeded its size budget; truncated",
+    maxBytes: LOG_MAX_BYTES,
+  }) + "\n";
   try {
-    fs.writeFileSync(
-      LOG_FILE,
-      JSON.stringify({
-        ts: new Date().toISOString(),
-        level: "warn",
-        msg: "app.log exceeded its size budget; truncated",
-        maxBytes: LOG_MAX_BYTES,
-      }) + "\n"
-    );
+    fs.ftruncateSync(fd, 0);
+    fs.writeFileSync(fd, marker);
   } catch {
     // If we cannot truncate, keep appending: losing old lines is better than
     // losing the process's ability to log at all.
     return;
   }
-  bytesWritten = 0;
+  bytesWritten = marker.length;
 }
 
 let dirReady = false;
@@ -73,15 +72,50 @@ function ensureDir(): void {
   if (dirReady) return;
   try {
     fs.mkdirSync(LOG_DIR, { recursive: true, mode: 0o700 });
+    const stats = fs.lstatSync(LOG_DIR);
+    if (!stats.isDirectory() || !ownedByCurrentUser(stats)) return;
+    fs.chmodSync(LOG_DIR, 0o700);
     try {
-      const fd = fs.openSync(LOG_FILE, "ax", 0o600);
+      const fd = fs.openSync(LOG_FILE, "wx", 0o600);
       fs.closeSync(fd);
-    } catch (e: any) {
-      if (!e || e.code !== "EEXIST") throw e;
+    } catch (e: unknown) {
+      if (!(e instanceof Error && "code" in e && e.code === "EEXIST")) throw e;
     }
     dirReady = true;
   } catch {
     // A read-only or missing /tmp must not crash the app; stdout still works.
+  }
+}
+
+function appendToFile(line: string): void {
+  ensureDir();
+  if (!dirReady) return;
+  let fd: number | undefined;
+  try {
+    fd = fs.openSync(
+      LOG_FILE,
+      fs.constants.O_WRONLY |
+        fs.constants.O_APPEND |
+        fs.constants.O_CREAT |
+        fs.constants.O_NOFOLLOW,
+      0o600
+    );
+    const stats = fs.fstatSync(fd);
+    if (!stats.isFile() || stats.nlink !== 1 || !ownedByCurrentUser(stats)) return;
+    fs.fchmodSync(fd, 0o600);
+    enforceBudget(fd, stats.size, line.length + 1);
+    fs.writeFileSync(fd, line + "\n");
+    bytesWritten += line.length + 1;
+  } catch {
+    // Best-effort sink; never let logging break a request.
+  } finally {
+    if (fd !== undefined) {
+      try {
+        fs.closeSync(fd);
+      } catch {
+        // The write has already completed or failed; stdout remains available.
+      }
+    }
   }
 }
 
@@ -126,14 +160,7 @@ function write(level: Level, msg: string, ctx?: Record<string, unknown>): void {
   // under some defaults, which would drop the line from stdout too.
   else console.log(line);
 
-  ensureDir();
-  try {
-    enforceBudget(line.length + 1);
-    fs.appendFileSync(LOG_FILE, line + "\n");
-    bytesWritten += line.length + 1;
-  } catch {
-    // Best-effort sink; never let logging break a request.
-  }
+  appendToFile(line);
 }
 
 // appendLine is the sink the client-log endpoint writes through, so browser
@@ -149,14 +176,7 @@ export function appendLine(line: string): void {
   } catch {
     // stdout is best-effort too.
   }
-  ensureDir();
-  try {
-    enforceBudget(line.length + 1);
-    fs.appendFileSync(LOG_FILE, line + "\n");
-    bytesWritten += line.length + 1;
-  } catch {
-    // Best-effort.
-  }
+  appendToFile(line);
 }
 
 export const log = {

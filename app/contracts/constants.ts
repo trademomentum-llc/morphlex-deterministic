@@ -8,7 +8,13 @@ export const ErrorMessages = {
   insufficientRole: "Insufficient permissions",
 } as const;
 
+export const OAuth = {
+  stateCookieName: "kimi_oauth_state",
+  stateMaxAgeMs: 10 * 60 * 1000,
+} as const;
+
 export const Paths = {
   login: "/login",
+  oauthStart: "/api/oauth/start",
   oauthCallback: "/api/oauth/callback",
 } as const;

@@ -1,0 +1,547 @@
+[
+  {
+    "id": "MLX-CLI-001",
+    "criterion": "MLX-R21",
+    "test": "test_cli.CompilerCLI.test_help_and_version"
+  },
+  {
+    "id": "MLX-CLI-002",
+    "criterion": "MLX-R21",
+    "test": "test_cli.CompilerCLI.test_usage_errors_have_no_filesystem_effect"
+  },
+  {
+    "id": "MLX-CLI-003",
+    "criterion": "MLX-R22",
+    "test": "test_cli.CompilerCLI.test_both_targets_match_independent_oracles_and_execute"
+  },
+  {
+    "id": "MLX-CLI-004",
+    "criterion": "MLX-R22",
+    "test": "test_cli.CompilerCLI.test_relocated_single_binary_option_order_and_literal_paths"
+  },
+  {
+    "id": "MLX-CLI-005",
+    "criterion": "MLX-R22",
+    "test": "test_cli.CompilerCLI.test_complete_input_and_byte_limit"
+  },
+  {
+    "id": "MLX-CLI-006",
+    "criterion": "MLX-R23",
+    "test": "test_cli.CompilerCLI.test_invalid_source_preserves_existing_output_and_permissions"
+  },
+  {
+    "id": "MLX-CLI-007",
+    "criterion": "MLX-R23",
+    "test": "test_cli.CompilerCLI.test_source_aliases_and_output_symlinks_are_rejected"
+  },
+  {
+    "id": "MLX-CLI-008",
+    "criterion": "MLX-R23",
+    "test": "test_cli.CompilerCLI.test_filesystem_errors_and_nonregular_paths"
+  },
+  {
+    "id": "MLX-CLI-009",
+    "criterion": "MLX-R24",
+    "test": "test_cli.CompilerCLI.test_interrupted_short_transfers_complete_the_program"
+  },
+  {
+    "id": "MLX-CLI-010",
+    "criterion": "MLX-R24",
+    "test": "test_cli.CompilerCLI.test_injected_failures_preserve_output_and_remove_owned_staging"
+  },
+  {
+    "id": "MLX-CLI-011",
+    "criterion": "MLX-R24",
+    "test": "test_cli.CompilerCLI.test_eof_probe_and_cleanup_failures_are_visible"
+  },
+  {
+    "id": "MLX-CLI-012",
+    "criterion": "MLX-R23",
+    "test": "test_cli.CompilerCLI.test_exclusive_staging_preserves_collisions_and_avoids_output_name"
+  },
+  {
+    "id": "MLX-CLI-013",
+    "criterion": "MLX-R23",
+    "test": "test_cli.CompilerCLI.test_concurrent_publication_exposes_one_complete_program"
+  },
+  {
+    "id": "MLX-CLI-014",
+    "criterion": "MLX-R24",
+    "test": "test_cli.CompilerCLI.test_closed_standard_descriptors_do_not_redirect_file_output"
+  },
+  {
+    "id": "MLX-CODE-001",
+    "criterion": "MLX-R13",
+    "test": "test_codegen.Codegen.test_empty_return_and_full_width_constants"
+  },
+  {
+    "id": "MLX-CODE-002",
+    "criterion": "MLX-R13",
+    "test": "test_codegen.Codegen.test_signed_arithmetic_and_wrapping"
+  },
+  {
+    "id": "MLX-CODE-003",
+    "criterion": "MLX-R13",
+    "test": "test_codegen.Codegen.test_implicit_results_missing_operands_and_return_selection"
+  },
+  {
+    "id": "MLX-CODE-004",
+    "criterion": "MLX-R14",
+    "test": "test_codegen.Codegen.test_capacity_stack_displacements_and_frame_boundaries"
+  },
+  {
+    "id": "MLX-CODE-005",
+    "criterion": "MLX-R14",
+    "test": "test_codegen.Codegen.test_unsupported_constructs_cannot_leak_machine_code"
+  },
+  {
+    "id": "MLX-CODE-006",
+    "criterion": "MLX-R15",
+    "test": "test_codegen.Codegen.test_repeatable_random_programs_on_both_instruction_sets"
+  },
+  {
+    "id": "MLX-CODE-007",
+    "criterion": "MLX-R13",
+    "test": "test_codegen.Codegen.test_invalid_division_traps_on_both_targets"
+  },
+  {
+    "id": "MLX-CODE-008",
+    "criterion": "MLX-R15",
+    "test": "test_codegen.Codegen.test_execution_fixtures_detect_callee_saved_register_corruption"
+  },
+  {
+    "id": "MLX-CODE-009",
+    "criterion": "MLX-R15",
+    "test": "test_codegen.Codegen.test_unreviewed_old_or_unidentified_qemu_is_rejected"
+  },
+  {
+    "id": "MLX-FLOW-001",
+    "criterion": "MLX-R30",
+    "test": "test_flow.ControlFlow.test_signed_comparisons_boolean_results_and_full_width_edges"
+  },
+  {
+    "id": "MLX-FLOW-002",
+    "criterion": "MLX-R30",
+    "test": "test_flow.ControlFlow.test_branches_choose_side_effects_and_runtime_implicit_result"
+  },
+  {
+    "id": "MLX-FLOW-003",
+    "criterion": "MLX-R30",
+    "test": "test_flow.ControlFlow.test_while_loops_recheck_conditions_and_memory"
+  },
+  {
+    "id": "MLX-FLOW-004",
+    "criterion": "MLX-R30",
+    "test": "test_flow.ControlFlow.test_for_desugaring_sequences_and_exclusive_limits"
+  },
+  {
+    "id": "MLX-FLOW-005",
+    "criterion": "MLX-R29",
+    "test": "test_flow.ControlFlow.test_immediate_returns_skip_work_and_exit_nested_regions"
+  },
+  {
+    "id": "MLX-FLOW-006",
+    "criterion": "MLX-R31",
+    "test": "test_flow.ControlFlow.test_forward_calls_zero_and_six_arguments"
+  },
+  {
+    "id": "MLX-FLOW-007",
+    "criterion": "MLX-R31",
+    "test": "test_flow.ControlFlow.test_recursive_and_mutually_recursive_functions"
+  },
+  {
+    "id": "MLX-FLOW-008",
+    "criterion": "MLX-R31",
+    "test": "test_flow.ControlFlow.test_parameter_widths_original_arguments_and_frame_isolation"
+  },
+  {
+    "id": "MLX-FLOW-009",
+    "criterion": "MLX-R32",
+    "test": "test_flow.ControlFlow.test_call_depth_boundary_and_large_recursive_frames"
+  },
+  {
+    "id": "MLX-FLOW-010",
+    "criterion": "MLX-R32",
+    "test": "test_flow.ControlFlow.test_function_symbols_signatures_and_invalid_control_shapes"
+  },
+  {
+    "id": "MLX-FLOW-011",
+    "criterion": "MLX-R32",
+    "test": "test_flow.ControlFlow.test_function_and_structural_depth_capacities"
+  },
+  {
+    "id": "MLX-FLOW-012",
+    "criterion": "MLX-R32",
+    "test": "test_flow.ControlFlow.test_record_and_cross_function_local_capacities"
+  },
+  {
+    "id": "MLX-FLOW-013",
+    "criterion": "MLX-R33",
+    "test": "test_flow.ControlFlow.test_long_branch_displacements_and_repeatable_nested_programs"
+  },
+  {
+    "id": "MLX-FLOW-014",
+    "criterion": "MLX-R34",
+    "test": "test_flow.ControlFlow.test_cli_both_targets_examples_and_atomic_rejection"
+  },
+  {
+    "id": "MLX-FLOW-015",
+    "criterion": "MLX-R29",
+    "test": "test_flow.ControlFlow.test_unselected_calls_and_faults_remain_unexecuted"
+  },
+  {
+    "id": "MLX-FLOW-016",
+    "criterion": "MLX-R34",
+    "test": "test_flow.ControlFlow.test_explicit_control_ir_golden"
+  },
+  {
+    "id": "MLX-GATE-001",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_missing_case_id_is_rejected"
+  },
+  {
+    "id": "MLX-GATE-002",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_duplicate_case_id_is_rejected"
+  },
+  {
+    "id": "MLX-GATE-003",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_hidden_duplicate_definitions_are_rejected"
+  },
+  {
+    "id": "MLX-GATE-004",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_zero_collected_tests_is_rejected"
+  },
+  {
+    "id": "MLX-GATE-005",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_wrong_output_is_rejected"
+  },
+  {
+    "id": "MLX-GATE-006",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_nonzero_exit_is_rejected"
+  },
+  {
+    "id": "MLX-GATE-007",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_timeout_is_rejected"
+  },
+  {
+    "id": "MLX-GATE-008",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_missing_tool_is_rejected"
+  },
+  {
+    "id": "MLX-GATE-009",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_unexpected_diagnostic_is_rejected"
+  },
+  {
+    "id": "MLX-GATE-010",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_import_failures_replace_stale_success_reports"
+  },
+  {
+    "id": "MLX-GATE-011",
+    "criterion": "MLX-R4",
+    "test": "test_native.VerificationFailures.test_toolchain_metadata_preserves_multicall_symlink_dispatch"
+  },
+  {
+    "id": "MLX-IO-001",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_closed_stdin_fails_without_fabricated_output"
+  },
+  {
+    "id": "MLX-IO-002",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_closed_stdout_cannot_report_success"
+  },
+  {
+    "id": "MLX-IO-003",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_interrupted_and_partial_io_obeys_syscall_contract"
+  },
+  {
+    "id": "MLX-IO-004",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_io_failure_after_retry_or_partial_output_is_not_success"
+  },
+  {
+    "id": "MLX-IO-005",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_closed_stderr_does_not_hide_or_loop_on_io_error"
+  },
+  {
+    "id": "MLX-IR-001",
+    "criterion": "MLX-R7",
+    "test": "test_native.NativeStages.test_ir_explicit_return_and_empty_goldens"
+  },
+  {
+    "id": "MLX-IR-002",
+    "criterion": "MLX-R7",
+    "test": "test_native.NativeStages.test_ir_arithmetic_opcodes_and_types"
+  },
+  {
+    "id": "MLX-IR-003",
+    "criterion": "MLX-R7",
+    "test": "test_native.NativeStages.test_ir_implicit_results_missing_operands_and_return_order"
+  },
+  {
+    "id": "MLX-IR-004",
+    "criterion": "MLX-R8",
+    "test": "test_native.NativeStages.test_ir_unsupported_constructs_fail_without_partial_dump"
+  },
+  {
+    "id": "MLX-IR-005",
+    "criterion": "MLX-R8",
+    "test": "test_native.NativeStages.test_ir_instruction_capacity_boundary"
+  },
+  {
+    "id": "MLX-IR-006",
+    "criterion": "MLX-R9",
+    "test": "test_native.NativeStages.test_ir_register_structure_and_determinism"
+  },
+  {
+    "id": "MLX-LEGACY-001",
+    "criterion": "MLX-R5",
+    "test": "test_native.LegacyRunner.test_serial_format_and_failure_status"
+  },
+  {
+    "id": "MLX-LEGACY-002",
+    "criterion": "MLX-R5",
+    "test": "test_native.LegacyRunner.test_empty_incomplete_and_forged_summary_fail"
+  },
+  {
+    "id": "MLX-LEGACY-003",
+    "criterion": "MLX-R5",
+    "test": "test_native.LegacyRunner.test_duplicate_case_names_fail"
+  },
+  {
+    "id": "MLX-LEGACY-004",
+    "criterion": "MLX-R5",
+    "test": "test_native.LegacyRunner.test_real_cli_accepts_complete_serial_fixture"
+  },
+  {
+    "id": "MLX-LEGACY-005",
+    "criterion": "MLX-R5",
+    "test": "test_native.LegacyRunner.test_real_cli_rejects_child_failure_and_incomplete_suite"
+  },
+  {
+    "id": "MLX-LEGACY-006",
+    "criterion": "MLX-R5",
+    "test": "test_native.LegacyRunner.test_missing_kernel_cannot_be_a_simulated_build_success"
+  },
+  {
+    "id": "MLX-LEGACY-007",
+    "criterion": "MLX-R5",
+    "test": "test_native.LegacyRunner.test_diagnostics_do_not_change_identity_or_completion"
+  },
+  {
+    "id": "MLX-LEGACY-008",
+    "criterion": "MLX-R5",
+    "test": "test_native.LegacyRunner.test_real_cli_accepts_relative_external_root"
+  },
+  {
+    "id": "MLX-MEM-001",
+    "criterion": "MLX-R25",
+    "test": "test_memory.Memory.test_zero_initialized_scalars_buffers_and_layout"
+  },
+  {
+    "id": "MLX-MEM-002",
+    "criterion": "MLX-R26",
+    "test": "test_memory.Memory.test_widths_signedness_truncation_and_adjacent_elements"
+  },
+  {
+    "id": "MLX-MEM-003",
+    "criterion": "MLX-R26",
+    "test": "test_memory.Memory.test_scalar_values_implicit_result_and_return_capture"
+  },
+  {
+    "id": "MLX-MEM-004",
+    "criterion": "MLX-R26",
+    "test": "test_memory.Memory.test_dynamic_indices_and_bounds_traps"
+  },
+  {
+    "id": "MLX-MEM-005",
+    "criterion": "MLX-R27",
+    "test": "test_memory.Memory.test_pointer_roundtrip_aliasing_and_unaligned_access"
+  },
+  {
+    "id": "MLX-MEM-006",
+    "criterion": "MLX-R27",
+    "test": "test_memory.Memory.test_pointer_null_overflow_arena_end_and_negative_index_traps"
+  },
+  {
+    "id": "MLX-MEM-007",
+    "criterion": "MLX-R25",
+    "test": "test_memory.Memory.test_symbols_types_sizes_and_operand_rejection"
+  },
+  {
+    "id": "MLX-MEM-008",
+    "criterion": "MLX-R25",
+    "test": "test_memory.Memory.test_exact_object_memory_and_ir_capacities"
+  },
+  {
+    "id": "MLX-MEM-009",
+    "criterion": "MLX-R28",
+    "test": "test_memory.Memory.test_seeded_memory_programs_are_deterministic"
+  },
+  {
+    "id": "MLX-MEM-010",
+    "criterion": "MLX-R28",
+    "test": "test_memory.Memory.test_cli_containers_execution_repeatability_and_failure_preservation"
+  },
+  {
+    "id": "MLX-MEM-011",
+    "criterion": "MLX-R27",
+    "test": "test_memory.Memory.test_indirect_effective_address_scaling_and_overflow_contract"
+  },
+  {
+    "id": "MLX-MORPH-001",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_morphology_documented_golden"
+  },
+  {
+    "id": "MLX-MORPH-002",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_affixes_contractions_and_semantic_roles"
+  },
+  {
+    "id": "MLX-MORPH-003",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_apostrophe_then_hyphen_matches_reference"
+  },
+  {
+    "id": "MLX-MORPH-004",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_long_clitic_keeps_suffix_and_contraction_flags"
+  },
+  {
+    "id": "MLX-MORPH-005",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_token_capacity_is_not_successful_truncation"
+  },
+  {
+    "id": "MLX-MORPH-006",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_word_endings_at_input_byte_limit"
+  },
+  {
+    "id": "MLX-PARSE-001",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_parser_documented_golden"
+  },
+  {
+    "id": "MLX-PARSE-002",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_declarations_addressing_and_type_inference"
+  },
+  {
+    "id": "MLX-PARSE-003",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_control_flow_and_desugaring"
+  },
+  {
+    "id": "MLX-PARSE-004",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_functions_assembly_and_arguments"
+  },
+  {
+    "id": "MLX-PARSE-005",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_malformed_input_recovers"
+  },
+  {
+    "id": "MLX-PKG-001",
+    "criterion": "MLX-R17",
+    "test": "test_package.Packaging.test_macho_signature_format_and_native_process_status"
+  },
+  {
+    "id": "MLX-PKG-002",
+    "criterion": "MLX-R18",
+    "test": "test_package.Packaging.test_elf_format_and_loaded_entrypoint"
+  },
+  {
+    "id": "MLX-PKG-003",
+    "criterion": "MLX-R19",
+    "test": "test_package.Packaging.test_determinism_across_invocation_paths_without_tool_search_path"
+  },
+  {
+    "id": "MLX-PKG-004",
+    "criterion": "MLX-R20",
+    "test": "test_package.Packaging.test_capacity_and_page_boundaries"
+  },
+  {
+    "id": "MLX-PKG-005",
+    "criterion": "MLX-R19",
+    "test": "test_package.Packaging.test_rejected_input_emits_no_executable_prefix"
+  },
+  {
+    "id": "MLX-PKG-006",
+    "criterion": "MLX-R20",
+    "test": "test_package.Packaging.test_sha256_published_vectors_and_padding_boundaries"
+  },
+  {
+    "id": "MLX-PKG-007",
+    "criterion": "MLX-R20",
+    "test": "test_package.Packaging.test_corruption_is_detected_by_format_hashes_and_platform_verifier"
+  },
+  {
+    "id": "MLX-PKG-008",
+    "criterion": "MLX-R20",
+    "test": "test_package.Packaging.test_arithmetic_faults_do_not_become_normal_process_exit"
+  },
+  {
+    "id": "MLX-RAW-001",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_raw_documented_golden"
+  },
+  {
+    "id": "MLX-RAW-002",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_hex_value_overflow_and_leading_zeros"
+  },
+  {
+    "id": "MLX-RAW-003",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_numeric_boundaries_and_commas"
+  },
+  {
+    "id": "MLX-RAW-004",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_strings_comments_case_and_whitespace"
+  },
+  {
+    "id": "MLX-RAW-005",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_full_keyword_table"
+  },
+  {
+    "id": "MLX-REF-001",
+    "criterion": "MLX-R3",
+    "test": "test_native.NativeStages.test_upstream_reference_unit_tests"
+  },
+  {
+    "id": "MLX-REF-002",
+    "criterion": "MLX-R3",
+    "test": "test_native.NativeStages.test_reference_provenance"
+  },
+  {
+    "id": "MLX-STRESS-001",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_deterministic_mixed_token_corpus"
+  },
+  {
+    "id": "MLX-STRESS-002",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_long_input_and_nested_programs"
+  },
+  {
+    "id": "MLX-STRESS-003",
+    "criterion": "MLX-R2",
+    "test": "test_native.NativeStages.test_hex_expansion_at_input_limit"
+  }
+]

@@ -60,6 +60,20 @@ describe("Morphlex spoken-language lexer", () => {
     expect(result.handoff.constraints.length).toBe(1);
   });
 
+  it("keeps deadline-qualified action clauses as actions", () => {
+    const result = analyzeMorphlex("Make it ready by Friday");
+    expect(result.valid).toBe(true);
+    expect(result.handoff.tasks).toEqual(["Make it ready by Friday"]);
+    expect(result.handoff.constraints).toEqual([]);
+  });
+
+  it("classifies a requested regression test as a deliverable", () => {
+    const result = analyzeMorphlex("Add a regression test");
+    expect(result.frame.actions).toContain("add");
+    expect(result.frame.deliverables).toContain("test");
+    expect(result.handoff.tasks).toEqual(["Add a regression test"]);
+  });
+
   it("is deterministic", () => {
     expect(analyzeMorphlex(MORPHLEX_EXAMPLES[0].source)).toEqual(analyzeMorphlex(MORPHLEX_EXAMPLES[0].source));
   });

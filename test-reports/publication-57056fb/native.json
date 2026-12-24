@@ -1,0 +1,1090 @@
+{
+  "timestamp": "2026-12-23T00:02:47.982911+00:00",
+  "status": "pass",
+  "full_suite": true,
+  "fingerprints": [
+    {
+      "path": ".gitignore",
+      "sha256": "2738517e8bc3dbb6ed8a723504c1839f8008ed515e9478d24bffc763066c96d8"
+    },
+    {
+      "path": ".semgrepignore",
+      "sha256": "f5d35bd5689829538be5550627dbc6675525f88be9554a36a1457c15410ed12d"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "812438c45d3ab1cb4a91d765487957e798d406d2b78f6fc6e3f7a6fc3e992776"
+    },
+    {
+      "path": "Design-Spec.md",
+      "sha256": "2c7dbb4aec2054e159819a9b00322b929bc51cd285d50b55f7b3a9b3a7890f4b"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "54f94a7e4480fa03d193d1f78301dfb3f342c59996998a762197af6b75264560"
+    },
+    {
+      "path": "PIPELINE.md",
+      "sha256": "0c7b25e622d477e9370b32e0a66ca4027d92cb73916cd6d523eb0a63ad15bc91"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2adb8ca2ef480628b07dca6141efc3ecdf56b1dee9c73e86e20afb16c37226e3"
+    },
+    {
+      "path": "Requirements.md",
+      "sha256": "8aa24fcb8b9b82e8743155cd64ce2048dc33349b7dcfb13c32d796d990d5e2f2"
+    },
+    {
+      "path": "TODO.md",
+      "sha256": "a4225de98f4c5ef10441ee74c017e8b12bfa9bb402ea0689e86ff27caf1581d5"
+    },
+    {
+      "path": "Tech-Spec.md",
+      "sha256": "3845ef4f8a8557a30aa7ca34426210ac0d7812a39418e3c701613f422c750e64"
+    },
+    {
+      "path": "aetherProbe/1-seb-header.sh",
+      "sha256": "08171b28021386924eb9be060e8bdd6a24f48803d4ece113b383da0637ca2fdf"
+    },
+    {
+      "path": "aetherProbe/2-seb.sh",
+      "sha256": "440a46d8645fc0f56bc261ab6dc8dbad60b6df0082ea9a46097fecec193a640a"
+    },
+    {
+      "path": "aetherProbe/3-probe-sdk.sh",
+      "sha256": "4b773f1778715782b5919133d39f4decb4ffe2cbe04f988646b68da499ee8c19"
+    },
+    {
+      "path": "aetherProbe/4-collector.sh",
+      "sha256": "1354334e0e706c2bb052a944a1f4936acb07256c6e6b532dc71e7c28df843037"
+    },
+    {
+      "path": "aetherProbe/5-makefile.sh",
+      "sha256": "4e338b3cd061ecfb63fb32d230302335a7b5a0bd5eb0bd1096a2929fc1f63dfa"
+    },
+    {
+      "path": "app/.backend-features.json",
+      "sha256": "820185cdf55a2a59458b667c437a8e7e064ae84da686143f0377a7e39919ef75"
+    },
+    {
+      "path": "app/.gitignore",
+      "sha256": "155c59f73ed5597c4240f1769e4d55ec598412786a3fa24a81ad95076ed07e1f"
+    },
+    {
+      "path": "app/AGENTS.md",
+      "sha256": "ce5f2b70dba0d7144c309c9d0f3a2d7bed85f8abe64450df4659b314071a5b93"
+    },
+    {
+      "path": "app/CHANGELOG.md",
+      "sha256": "f89e6ca57cb47bd64bf9bdb311afa6b8b5e569cfd606d1b21311befe784d4bf1"
+    },
+    {
+      "path": "app/CREDITS.md",
+      "sha256": "ba3599c31985542d00d4b1e1419af7c0507f06a52ba4c1ba536110d79299c492"
+    },
+    {
+      "path": "app/DESIGN.md",
+      "sha256": "a28e877118997ba676aadedfb48483e1241bc3f98240a12c95c08e9e98efca72"
+    },
+    {
+      "path": "app/README.md",
+      "sha256": "98e6f39f056776012f09231f87269ef6ef1a87000f47f27b64e33566e0906747"
+    },
+    {
+      "path": "app/REQUIREMENTS.md",
+      "sha256": "0ae8d85f573202af04ac1d3bf8706ef9ec31ce0ac6326204c4e2cd395ae72a33"
+    },
+    {
+      "path": "app/TECHNICAL.md",
+      "sha256": "02dfdaafbaa74e9658bf33e1f6a3b528ba48f864b6cfbb771dcba164de02ecec"
+    },
+    {
+      "path": "app/TODO.md",
+      "sha256": "04440cc111b333a7ff5f881cb4f1934ab18a9c3b47fd12a4ee27043b3ca64fa5"
+    },
+    {
+      "path": "app/components.json",
+      "sha256": "22643b642f17cd817ec94d8439a272dac28119af0aebf8219a96ac1c2f4c61dd"
+    },
+    {
+      "path": "app/info.md",
+      "sha256": "e86b40922c19326c0d3ddf44ac003359f21f105a38324a471e21ddc678b6eafc"
+    },
+    {
+      "path": "app/package-lock.json",
+      "sha256": "4a35c86efe61c6c5647e884663a6d6647b29a127a7eac79d1d0e2de088efc980"
+    },
+    {
+      "path": "app/package.json",
+      "sha256": "915a80cd5a5d12e04c87c425b08ece1769d94ccd67dfabcb1e57b4f771f0c03c"
+    },
+    {
+      "path": "app/tsconfig.app.json",
+      "sha256": "4f315c21e5baadb1c1a1453478549f4f53bc04a44fad30bebb7c3e1247d69706"
+    },
+    {
+      "path": "app/tsconfig.json",
+      "sha256": "095df19402d5aa87e29ddf7dd3f7259c6588aac659221f36b94b8a5891adb7f2"
+    },
+    {
+      "path": "app/tsconfig.node.json",
+      "sha256": "c3dd0fb522feba3596713f51b95bd53d781d845d24aedbfa2ac093d8b39c5120"
+    },
+    {
+      "path": "app/tsconfig.server.json",
+      "sha256": "7166d855e0fb97203e1ce5dcbdda8546e5a33da543d9ecab67e95f13bc57ed07"
+    },
+    {
+      "path": "compiler_requirements.md",
+      "sha256": "8bf4b4bf593017b661eac686f50cc356d8eea98f593d238f438dc7e4f4b6cc0e"
+    },
+    {
+      "path": "examples/add.jstr",
+      "sha256": "3e03ba71aa99ba20f2b6e152826937ffc9398c2b651f985b9c6158d4e48b41f1"
+    },
+    {
+      "path": "examples/control-flow.jstr",
+      "sha256": "b6b2f9e1dc306ed6c42a128ab4b5cba7a190aa6ce934b5b0aad902328f8425c9"
+    },
+    {
+      "path": "examples/memory.jstr",
+      "sha256": "82cf26d119c16ad3f6cfa1d4ea00c8ada059c25fc160c8fefba3fe7e82d72d92"
+    },
+    {
+      "path": "jasterish.s",
+      "sha256": "25f85667f2c1edc4a8d72745b93df789a9a622d17b7441a0cc8b3899e445ef3f"
+    },
+    {
+      "path": "jasterish_cli.inc",
+      "sha256": "87ab55be425be9bc072f5cd16e742bec0ca18c868e90702e658a072bf2e4f8ba"
+    },
+    {
+      "path": "jstar_codegen.inc",
+      "sha256": "1fd0d3690b2e3ff2ffe9135bb0283cfce4360721939fe9f87148e8dd159ae744"
+    },
+    {
+      "path": "jstar_codegen_a64.inc",
+      "sha256": "fbaf772ee4670f2cb219a8341f02ca88eb11763cc76949f3172713611f16fa2f"
+    },
+    {
+      "path": "jstar_codegen_arm64.s",
+      "sha256": "ea00e566660248c29e31ae9485825acd7fa0056f378120133c00b6fb38bbb0f4"
+    },
+    {
+      "path": "jstar_codegen_x64.inc",
+      "sha256": "3255ce2a07aa52f9e96d0c5c0434412316f384e5aaa68ba53c2d929b9dbf5b99"
+    },
+    {
+      "path": "jstar_codegen_x86_64.s",
+      "sha256": "405f0ac20bff8e5195a81be42143e3b70b4ae30e612625027b77e787a3fd0a8b"
+    },
+    {
+      "path": "jstar_elf.inc",
+      "sha256": "ee79a2d3209f91f17a0dad269762be05ede586551afb54b2ac4b219eb242a68d"
+    },
+    {
+      "path": "jstar_elf_x86_64.s",
+      "sha256": "3528008298101665ca3d2ed01d534375d740d62731fa25eefafc4122067575a2"
+    },
+    {
+      "path": "jstar_flow_a64.inc",
+      "sha256": "cd2c5767ad77177de924f9f4058abc27ef1df560d4bdaba8085e6c699a12ab0a"
+    },
+    {
+      "path": "jstar_flow_codegen.inc",
+      "sha256": "1be7d1b16b3f8efef48a9e98d9c5903e1bfb70ef783579a12c2c381c9f072a9e"
+    },
+    {
+      "path": "jstar_flow_ir.inc",
+      "sha256": "5b01575c1ba6a5cbfee82766be174af419600ad8afdd3e0a72c10fe4262101a9"
+    },
+    {
+      "path": "jstar_flow_x64.inc",
+      "sha256": "4b95621ad6ee67ee836f18278cca95abbdbad515eff6336403df7f36e918c3df"
+    },
+    {
+      "path": "jstar_ir_arm64.s",
+      "sha256": "ff31d10bb476344d6527e2dbaea41ac82d275392a0e04b0d2682d5e9252b04ab"
+    },
+    {
+      "path": "jstar_macho.inc",
+      "sha256": "09d3de88e5f025efbe6b0d0639c327cd61ea133d620814911b7a2bb690edd7e7"
+    },
+    {
+      "path": "jstar_macho_arm64.s",
+      "sha256": "9444bdcc1303475227b5a6c8c0a3e9bc71274160f022b5409f21ece2f549115b"
+    },
+    {
+      "path": "jstar_memory_a64.inc",
+      "sha256": "3cc65d4a51e44e81c7081671155e4a146bc7ce7e1f449c9ed93befbfc0f2860a"
+    },
+    {
+      "path": "jstar_memory_ir.inc",
+      "sha256": "23ad08ae369cba065aa92ac5160233e6bece9378a811c762c8a4b3034726b6ba"
+    },
+    {
+      "path": "jstar_memory_x64.inc",
+      "sha256": "929cb6c913e06c3625b1370312995a2a2a3343397cd0c4d09409fbf4e46a1410"
+    },
+    {
+      "path": "jstar_package.inc",
+      "sha256": "c1617f9dc82a267c413764edb4c0ff77a2d88b9761fd355be41fd8e6f39dc1e8"
+    },
+    {
+      "path": "jstar_parse_arm64.s",
+      "sha256": "515c0350e3b58ba14c9f047fd5279e65ff4d2528d4d6bbf34427c4daf9886cf8"
+    },
+    {
+      "path": "jstar_raw_arm64.s",
+      "sha256": "db1600df9c5d2c29a92c21afb99655807f8cc1ae1993bfb38eba32d71101449e"
+    },
+    {
+      "path": "jstar_typed_arm64.s",
+      "sha256": "6f9b6b2080fabc05859507bc52055c914a0c59d7fba541e6486744a2396c0f6f"
+    },
+    {
+      "path": "morphlex-src/jstar-mod.rs",
+      "sha256": "eda2bdaa678e2ff7feda2422eb6d8a0eaf3b2ba76245557b591ef66d6b7ae4a0"
+    },
+    {
+      "path": "morphlex-src/lexer.rs",
+      "sha256": "77681ffce5aa7653608e9348786ad2c261c2e9abda83e08459c1054451061456"
+    },
+    {
+      "path": "morphlex-src/lib.rs",
+      "sha256": "7e52e47f481da1b04ca960c5c16b0d2e3ae37443baa6e57e8d3c684a17e26e02"
+    },
+    {
+      "path": "morphlex-src/morphology.rs",
+      "sha256": "c7ad49fbc11b3c64b28c6a9959338091abc5a7ff3b6a6a7512ca8e4531c8509d"
+    },
+    {
+      "path": "morphlex-src/semantics.rs",
+      "sha256": "c878d2bbffa727ba79331418d7727fbf70db1383ad706b483b59827c94801d05"
+    },
+    {
+      "path": "morphlex.s",
+      "sha256": "4630261578b97ebd8421e45c02a3f1da7d88ce6214a1bc60b4f383971dc741c3"
+    },
+    {
+      "path": "morphlex_arm64.s",
+      "sha256": "a10e8c330c938169426979da00c130a3ab71e2f73ff126c3fddb28d50a1b5b55"
+    },
+    {
+      "path": "native_io.inc",
+      "sha256": "2c94fd5c6b0f13e4fb6ffcbe639fc2ec7da15f02bbb5aae93b5388be5c4b726e"
+    },
+    {
+      "path": "neuro_ethical.jstr",
+      "sha256": "f3e517f6da7a002db5761c4ca71eff99fa9a54479d5667bc6306fcb00740d6ee"
+    },
+    {
+      "path": "neuro_screen.jstr",
+      "sha256": "bfae0dd498c2b69ad5ace0dd76d9f06ad9f1d5f48348510634b41ca37623c819"
+    },
+    {
+      "path": "sha256_arm64.inc",
+      "sha256": "d3437fc410d33b4433a7c0ea139d0b8b35ca237c4239e8243e6ba07a660af6c2"
+    },
+    {
+      "path": "test/case_catalog.py",
+      "sha256": "f77473ff40c5fa5c03e6b373806796879ff3e9ece6ec2686476e4ef8137a2888"
+    },
+    {
+      "path": "test/cli_faults.inc",
+      "sha256": "2ff95a684f0f378ac2e7bcf92a3de76a7230744f99047f26ccc54c949c3af65d"
+    },
+    {
+      "path": "test/cli_support.py",
+      "sha256": "7f4e176c72f88c902ce85895fecf2eb05179cd9a3105245a30c083fc9ca3aded"
+    },
+    {
+      "path": "test/codegen_boot_x86.s",
+      "sha256": "a03e01aa8e4feb23f1b3066ec386effddbbb5b33e0f07d771323003021932949"
+    },
+    {
+      "path": "test/codegen_call_arm64.s",
+      "sha256": "90a22cb10f8bb34ef80ffcdff852eea8b4c3d9a9bd398db4c3ad9a23ed73c13e"
+    },
+    {
+      "path": "test/codegen_support.py",
+      "sha256": "fdf48841136faa83bef9ba5f1f9df53c3c4071302bc096bfb0b46d4e3702cde2"
+    },
+    {
+      "path": "test/flow_support.py",
+      "sha256": "1acce28770cdd6b7d5638923a7c20c0a3f9d9d2ad2e4e5e11731ecee1a9f1ed8"
+    },
+    {
+      "path": "test/io_probe.s",
+      "sha256": "348b7bad05e251744f6557047974863fde67c0098568f64ae62bc940666ec791"
+    },
+    {
+      "path": "test/load/test_load.jstr",
+      "sha256": "d04615347ea5c0449d477810cbdb8ee2a1db7c2afd2d897d86c56bc95c0b2c9c"
+    },
+    {
+      "path": "test/memory_support.py",
+      "sha256": "7be8d3f66b9d9d8c3577fe1740b4f7b76a29d1a3b5890b2fc25eb4e25ab566c8"
+    },
+    {
+      "path": "test/native_support.py",
+      "sha256": "568e117da5b250a95b8cedb0ea389be6bfd92d8cddb590634ab335b863ad36b3"
+    },
+    {
+      "path": "test/nonfunctional/test_nonfunctional.jstr",
+      "sha256": "39acee38d8dc4f67968f14697d685582c9ab15042dd88e4f6cc08b2535bbeb6b"
+    },
+    {
+      "path": "test/package_support.py",
+      "sha256": "8330feabeec0b4d412baad7f6b4f5a0719b9cc97ee625e80377fc68096c6bd38"
+    },
+    {
+      "path": "test/reference/LICENSE",
+      "sha256": "14c6137f632091c543d91ad3b117aebf06bd43d20bc48d6201702009548f2c6d"
+    },
+    {
+      "path": "test/reference/PROVENANCE.json",
+      "sha256": "c2f8afe24d3d95e6588e82d9c5e8db60ddb4dd987e98c9af1e8f6c2e03f65d4e"
+    },
+    {
+      "path": "test/reference/README.md",
+      "sha256": "2f8c9fe773a2131931dcda5946724869af54c85812e0fdf03f4b718b36ca449d"
+    },
+    {
+      "path": "test/reference/oracle.rs",
+      "sha256": "13a0f095b492d0e426088e889d1582876f4ca45435ccbf31a51ce2186464dd71"
+    },
+    {
+      "path": "test/reference/upstream/ast.rs",
+      "sha256": "6fb74c51bfe128611579b95b83b9bc0183f6609153f2509c763f9ea5753339f2"
+    },
+    {
+      "path": "test/reference/upstream/jstar/grammar.rs",
+      "sha256": "3420b382ad4e707aa429ba03f54dffbe6ea14d2aa20ae5a93a028433e1b17518"
+    },
+    {
+      "path": "test/reference/upstream/jstar/ir.rs",
+      "sha256": "91322940c908485238b1007bcae848e22c070c15481fadb8699da4492fa01875"
+    },
+    {
+      "path": "test/reference/upstream/jstar/mod.rs",
+      "sha256": "5b35a47a55a6c56c072fae1689aae6195c73831d9ce80911fb568c4e9dfda86f"
+    },
+    {
+      "path": "test/reference/upstream/jstar/parser.rs",
+      "sha256": "c141e9f10b504a98a425868a3d79ab1ba1e84417c73268e8dc91f55379ea4517"
+    },
+    {
+      "path": "test/reference/upstream/jstar/token_map.rs",
+      "sha256": "b552db1cf30a9bc1c5afc9b2f49143f37c464102fd7b4197555916d68f396262"
+    },
+    {
+      "path": "test/reference/upstream/jstar/typechecker.rs",
+      "sha256": "eb7d428433b04931e56e135d55bb450ac5c76444fcfda0a5985c39d9b3974075"
+    },
+    {
+      "path": "test/reference/upstream/types.rs",
+      "sha256": "104d87405b429094e26e2f8865c7e084b925b8176aeb6531561fb4e9240ff771"
+    },
+    {
+      "path": "test/reference/upstream/vectorizer.rs",
+      "sha256": "894f2a9be0d4a4a49b5210d32268a2deda21e05bdd47889ed3f156e0743773b6"
+    },
+    {
+      "path": "test/regression/test_regression.jstr",
+      "sha256": "c060e9d120b7a57a61bed885d64e8e555459b780b3305b814dd72a1d44dca210"
+    },
+    {
+      "path": "test/run_tests.py",
+      "sha256": "21d3b8f7571f98e4af627a2371c14ef6d2302d2276821158b470fcd6d382e4f7"
+    },
+    {
+      "path": "test/sha256_probe.s",
+      "sha256": "6414f0043159f798e3f91d4119ff78793317c36cdb61b7e9ffea0c4d76ad73fb"
+    },
+    {
+      "path": "test/stress/test_stress.jstr",
+      "sha256": "7944aff0db0bb26e185bf0750be5bce5508e45fe7375527755de2786653af814"
+    },
+    {
+      "path": "test/test_cli.py",
+      "sha256": "c3d778b8cf2d07bb49b743e3e7093847477f6bccf0d65f6c031c46d24ee1a5be"
+    },
+    {
+      "path": "test/test_codegen.py",
+      "sha256": "b6d03b90320eadb659f7a096b655142ad1f0a25b78e64686ea92b0e7dfa9f698"
+    },
+    {
+      "path": "test/test_flow.py",
+      "sha256": "bc33d1d4f74553bed428f8d1fc214e8b26314aefc5616f255c2fcf03a4acfacf"
+    },
+    {
+      "path": "test/test_main.jstr",
+      "sha256": "632d0ea4005cddec023c255a32b94cc6d8afd543d67b2a1169f14a1cb4d3d983"
+    },
+    {
+      "path": "test/test_memory.py",
+      "sha256": "6fc0a90106fa67ae247bc1d804579c22e2ef2aeb4fed0a708ee49a45957ed668"
+    },
+    {
+      "path": "test/test_native.py",
+      "sha256": "d24ffd35f5cb8b8146b54c0a1fb8407d16f0226cbfa778a8e02f88d60ff9824f"
+    },
+    {
+      "path": "test/test_package.py",
+      "sha256": "9a5db3c8f2e8e0ccda4ac77aae5d53f654486b31b6577ebe31930b9dbab71d81"
+    },
+    {
+      "path": "test/test_runner.jstr",
+      "sha256": "ae4031de9addd024bf17f96f7cf1984c6bc9bce4a6354033171fd73de6bdfcc8"
+    },
+    {
+      "path": "test/unit/test_unit_ipc.jstr",
+      "sha256": "955d4d2f25c944874b118c8f6c0e96a27617779743b82adff49fbcb926c6d1b9"
+    },
+    {
+      "path": "test/unit/test_unit_memory.jstr",
+      "sha256": "eb4bc7b17769a9c13cabdbd46a9279d5947a7a6173b05020698e342612d4877c"
+    },
+    {
+      "path": "test/unit/test_unit_process.jstr",
+      "sha256": "82c40d8441199410a766f2b3b9feb0efaf039f88bbcb1ea1ae9de26f8c0b50ac"
+    },
+    {
+      "path": "test/usability/test_usability.jstr",
+      "sha256": "4114c54de822d9edb874943f3bde31befa1f18a38d847932ca6645251410d13d"
+    },
+    {
+      "path": "test/ux/test_ux.jstr",
+      "sha256": "75fb6ff37fa0017fb606efb9ab68d132ab04accd2691095543fbcbda612b3db1"
+    },
+    {
+      "path": "test/verify.py",
+      "sha256": "bf1afbd4b7d6509da8c470fd10e0160451c899a73f2fdf9d200f8563c8bb082e"
+    }
+  ],
+  "cases": [
+    {
+      "id": "MLX-CLI-001",
+      "criterion": "MLX-R21",
+      "test": "test_cli.CompilerCLI.test_help_and_version"
+    },
+    {
+      "id": "MLX-CLI-002",
+      "criterion": "MLX-R21",
+      "test": "test_cli.CompilerCLI.test_usage_errors_have_no_filesystem_effect"
+    },
+    {
+      "id": "MLX-CLI-003",
+      "criterion": "MLX-R22",
+      "test": "test_cli.CompilerCLI.test_both_targets_match_independent_oracles_and_execute"
+    },
+    {
+      "id": "MLX-CLI-004",
+      "criterion": "MLX-R22",
+      "test": "test_cli.CompilerCLI.test_relocated_single_binary_option_order_and_literal_paths"
+    },
+    {
+      "id": "MLX-CLI-005",
+      "criterion": "MLX-R22",
+      "test": "test_cli.CompilerCLI.test_complete_input_and_byte_limit"
+    },
+    {
+      "id": "MLX-CLI-006",
+      "criterion": "MLX-R23",
+      "test": "test_cli.CompilerCLI.test_invalid_source_preserves_existing_output_and_permissions"
+    },
+    {
+      "id": "MLX-CLI-007",
+      "criterion": "MLX-R23",
+      "test": "test_cli.CompilerCLI.test_source_aliases_and_output_symlinks_are_rejected"
+    },
+    {
+      "id": "MLX-CLI-008",
+      "criterion": "MLX-R23",
+      "test": "test_cli.CompilerCLI.test_filesystem_errors_and_nonregular_paths"
+    },
+    {
+      "id": "MLX-CLI-009",
+      "criterion": "MLX-R24",
+      "test": "test_cli.CompilerCLI.test_interrupted_short_transfers_complete_the_program"
+    },
+    {
+      "id": "MLX-CLI-010",
+      "criterion": "MLX-R24",
+      "test": "test_cli.CompilerCLI.test_injected_failures_preserve_output_and_remove_owned_staging"
+    },
+    {
+      "id": "MLX-CLI-011",
+      "criterion": "MLX-R24",
+      "test": "test_cli.CompilerCLI.test_eof_probe_and_cleanup_failures_are_visible"
+    },
+    {
+      "id": "MLX-CLI-012",
+      "criterion": "MLX-R23",
+      "test": "test_cli.CompilerCLI.test_exclusive_staging_preserves_collisions_and_avoids_output_name"
+    },
+    {
+      "id": "MLX-CLI-013",
+      "criterion": "MLX-R23",
+      "test": "test_cli.CompilerCLI.test_concurrent_publication_exposes_one_complete_program"
+    },
+    {
+      "id": "MLX-CLI-014",
+      "criterion": "MLX-R24",
+      "test": "test_cli.CompilerCLI.test_closed_standard_descriptors_do_not_redirect_file_output"
+    },
+    {
+      "id": "MLX-CODE-001",
+      "criterion": "MLX-R13",
+      "test": "test_codegen.Codegen.test_empty_return_and_full_width_constants"
+    },
+    {
+      "id": "MLX-CODE-002",
+      "criterion": "MLX-R13",
+      "test": "test_codegen.Codegen.test_signed_arithmetic_and_wrapping"
+    },
+    {
+      "id": "MLX-CODE-003",
+      "criterion": "MLX-R13",
+      "test": "test_codegen.Codegen.test_implicit_results_missing_operands_and_return_selection"
+    },
+    {
+      "id": "MLX-CODE-004",
+      "criterion": "MLX-R14",
+      "test": "test_codegen.Codegen.test_capacity_stack_displacements_and_frame_boundaries"
+    },
+    {
+      "id": "MLX-CODE-005",
+      "criterion": "MLX-R14",
+      "test": "test_codegen.Codegen.test_unsupported_constructs_cannot_leak_machine_code"
+    },
+    {
+      "id": "MLX-CODE-006",
+      "criterion": "MLX-R15",
+      "test": "test_codegen.Codegen.test_repeatable_random_programs_on_both_instruction_sets"
+    },
+    {
+      "id": "MLX-CODE-007",
+      "criterion": "MLX-R13",
+      "test": "test_codegen.Codegen.test_invalid_division_traps_on_both_targets"
+    },
+    {
+      "id": "MLX-CODE-008",
+      "criterion": "MLX-R15",
+      "test": "test_codegen.Codegen.test_execution_fixtures_detect_callee_saved_register_corruption"
+    },
+    {
+      "id": "MLX-CODE-009",
+      "criterion": "MLX-R15",
+      "test": "test_codegen.Codegen.test_unreviewed_old_or_unidentified_qemu_is_rejected"
+    },
+    {
+      "id": "MLX-FLOW-001",
+      "criterion": "MLX-R30",
+      "test": "test_flow.ControlFlow.test_signed_comparisons_boolean_results_and_full_width_edges"
+    },
+    {
+      "id": "MLX-FLOW-002",
+      "criterion": "MLX-R30",
+      "test": "test_flow.ControlFlow.test_branches_choose_side_effects_and_runtime_implicit_result"
+    },
+    {
+      "id": "MLX-FLOW-003",
+      "criterion": "MLX-R30",
+      "test": "test_flow.ControlFlow.test_while_loops_recheck_conditions_and_memory"
+    },
+    {
+      "id": "MLX-FLOW-004",
+      "criterion": "MLX-R30",
+      "test": "test_flow.ControlFlow.test_for_desugaring_sequences_and_exclusive_limits"
+    },
+    {
+      "id": "MLX-FLOW-005",
+      "criterion": "MLX-R29",
+      "test": "test_flow.ControlFlow.test_immediate_returns_skip_work_and_exit_nested_regions"
+    },
+    {
+      "id": "MLX-FLOW-006",
+      "criterion": "MLX-R31",
+      "test": "test_flow.ControlFlow.test_forward_calls_zero_and_six_arguments"
+    },
+    {
+      "id": "MLX-FLOW-007",
+      "criterion": "MLX-R31",
+      "test": "test_flow.ControlFlow.test_recursive_and_mutually_recursive_functions"
+    },
+    {
+      "id": "MLX-FLOW-008",
+      "criterion": "MLX-R31",
+      "test": "test_flow.ControlFlow.test_parameter_widths_original_arguments_and_frame_isolation"
+    },
+    {
+      "id": "MLX-FLOW-009",
+      "criterion": "MLX-R32",
+      "test": "test_flow.ControlFlow.test_call_depth_boundary_and_large_recursive_frames"
+    },
+    {
+      "id": "MLX-FLOW-010",
+      "criterion": "MLX-R32",
+      "test": "test_flow.ControlFlow.test_function_symbols_signatures_and_invalid_control_shapes"
+    },
+    {
+      "id": "MLX-FLOW-011",
+      "criterion": "MLX-R32",
+      "test": "test_flow.ControlFlow.test_function_and_structural_depth_capacities"
+    },
+    {
+      "id": "MLX-FLOW-012",
+      "criterion": "MLX-R32",
+      "test": "test_flow.ControlFlow.test_record_and_cross_function_local_capacities"
+    },
+    {
+      "id": "MLX-FLOW-013",
+      "criterion": "MLX-R33",
+      "test": "test_flow.ControlFlow.test_long_branch_displacements_and_repeatable_nested_programs"
+    },
+    {
+      "id": "MLX-FLOW-014",
+      "criterion": "MLX-R34",
+      "test": "test_flow.ControlFlow.test_cli_both_targets_examples_and_atomic_rejection"
+    },
+    {
+      "id": "MLX-FLOW-015",
+      "criterion": "MLX-R29",
+      "test": "test_flow.ControlFlow.test_unselected_calls_and_faults_remain_unexecuted"
+    },
+    {
+      "id": "MLX-FLOW-016",
+      "criterion": "MLX-R34",
+      "test": "test_flow.ControlFlow.test_explicit_control_ir_golden"
+    },
+    {
+      "id": "MLX-GATE-001",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_missing_case_id_is_rejected"
+    },
+    {
+      "id": "MLX-GATE-002",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_duplicate_case_id_is_rejected"
+    },
+    {
+      "id": "MLX-GATE-003",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_hidden_duplicate_definitions_are_rejected"
+    },
+    {
+      "id": "MLX-GATE-004",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_zero_collected_tests_is_rejected"
+    },
+    {
+      "id": "MLX-GATE-005",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_wrong_output_is_rejected"
+    },
+    {
+      "id": "MLX-GATE-006",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_nonzero_exit_is_rejected"
+    },
+    {
+      "id": "MLX-GATE-007",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_timeout_is_rejected"
+    },
+    {
+      "id": "MLX-GATE-008",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_missing_tool_is_rejected"
+    },
+    {
+      "id": "MLX-GATE-009",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_unexpected_diagnostic_is_rejected"
+    },
+    {
+      "id": "MLX-GATE-010",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_import_failures_replace_stale_success_reports"
+    },
+    {
+      "id": "MLX-GATE-011",
+      "criterion": "MLX-R4",
+      "test": "test_native.VerificationFailures.test_toolchain_metadata_preserves_multicall_symlink_dispatch"
+    },
+    {
+      "id": "MLX-IO-001",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_closed_stdin_fails_without_fabricated_output"
+    },
+    {
+      "id": "MLX-IO-002",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_closed_stdout_cannot_report_success"
+    },
+    {
+      "id": "MLX-IO-003",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_interrupted_and_partial_io_obeys_syscall_contract"
+    },
+    {
+      "id": "MLX-IO-004",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_io_failure_after_retry_or_partial_output_is_not_success"
+    },
+    {
+      "id": "MLX-IO-005",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_closed_stderr_does_not_hide_or_loop_on_io_error"
+    },
+    {
+      "id": "MLX-IR-001",
+      "criterion": "MLX-R7",
+      "test": "test_native.NativeStages.test_ir_explicit_return_and_empty_goldens"
+    },
+    {
+      "id": "MLX-IR-002",
+      "criterion": "MLX-R7",
+      "test": "test_native.NativeStages.test_ir_arithmetic_opcodes_and_types"
+    },
+    {
+      "id": "MLX-IR-003",
+      "criterion": "MLX-R7",
+      "test": "test_native.NativeStages.test_ir_implicit_results_missing_operands_and_return_order"
+    },
+    {
+      "id": "MLX-IR-004",
+      "criterion": "MLX-R8",
+      "test": "test_native.NativeStages.test_ir_unsupported_constructs_fail_without_partial_dump"
+    },
+    {
+      "id": "MLX-IR-005",
+      "criterion": "MLX-R8",
+      "test": "test_native.NativeStages.test_ir_instruction_capacity_boundary"
+    },
+    {
+      "id": "MLX-IR-006",
+      "criterion": "MLX-R9",
+      "test": "test_native.NativeStages.test_ir_register_structure_and_determinism"
+    },
+    {
+      "id": "MLX-LEGACY-001",
+      "criterion": "MLX-R5",
+      "test": "test_native.LegacyRunner.test_serial_format_and_failure_status"
+    },
+    {
+      "id": "MLX-LEGACY-002",
+      "criterion": "MLX-R5",
+      "test": "test_native.LegacyRunner.test_empty_incomplete_and_forged_summary_fail"
+    },
+    {
+      "id": "MLX-LEGACY-003",
+      "criterion": "MLX-R5",
+      "test": "test_native.LegacyRunner.test_duplicate_case_names_fail"
+    },
+    {
+      "id": "MLX-LEGACY-004",
+      "criterion": "MLX-R5",
+      "test": "test_native.LegacyRunner.test_real_cli_accepts_complete_serial_fixture"
+    },
+    {
+      "id": "MLX-LEGACY-005",
+      "criterion": "MLX-R5",
+      "test": "test_native.LegacyRunner.test_real_cli_rejects_child_failure_and_incomplete_suite"
+    },
+    {
+      "id": "MLX-LEGACY-006",
+      "criterion": "MLX-R5",
+      "test": "test_native.LegacyRunner.test_missing_kernel_cannot_be_a_simulated_build_success"
+    },
+    {
+      "id": "MLX-LEGACY-007",
+      "criterion": "MLX-R5",
+      "test": "test_native.LegacyRunner.test_diagnostics_do_not_change_identity_or_completion"
+    },
+    {
+      "id": "MLX-LEGACY-008",
+      "criterion": "MLX-R5",
+      "test": "test_native.LegacyRunner.test_real_cli_accepts_relative_external_root"
+    },
+    {
+      "id": "MLX-MEM-001",
+      "criterion": "MLX-R25",
+      "test": "test_memory.Memory.test_zero_initialized_scalars_buffers_and_layout"
+    },
+    {
+      "id": "MLX-MEM-002",
+      "criterion": "MLX-R26",
+      "test": "test_memory.Memory.test_widths_signedness_truncation_and_adjacent_elements"
+    },
+    {
+      "id": "MLX-MEM-003",
+      "criterion": "MLX-R26",
+      "test": "test_memory.Memory.test_scalar_values_implicit_result_and_return_capture"
+    },
+    {
+      "id": "MLX-MEM-004",
+      "criterion": "MLX-R26",
+      "test": "test_memory.Memory.test_dynamic_indices_and_bounds_traps"
+    },
+    {
+      "id": "MLX-MEM-005",
+      "criterion": "MLX-R27",
+      "test": "test_memory.Memory.test_pointer_roundtrip_aliasing_and_unaligned_access"
+    },
+    {
+      "id": "MLX-MEM-006",
+      "criterion": "MLX-R27",
+      "test": "test_memory.Memory.test_pointer_null_overflow_arena_end_and_negative_index_traps"
+    },
+    {
+      "id": "MLX-MEM-007",
+      "criterion": "MLX-R25",
+      "test": "test_memory.Memory.test_symbols_types_sizes_and_operand_rejection"
+    },
+    {
+      "id": "MLX-MEM-008",
+      "criterion": "MLX-R25",
+      "test": "test_memory.Memory.test_exact_object_memory_and_ir_capacities"
+    },
+    {
+      "id": "MLX-MEM-009",
+      "criterion": "MLX-R28",
+      "test": "test_memory.Memory.test_seeded_memory_programs_are_deterministic"
+    },
+    {
+      "id": "MLX-MEM-010",
+      "criterion": "MLX-R28",
+      "test": "test_memory.Memory.test_cli_containers_execution_repeatability_and_failure_preservation"
+    },
+    {
+      "id": "MLX-MEM-011",
+      "criterion": "MLX-R27",
+      "test": "test_memory.Memory.test_indirect_effective_address_scaling_and_overflow_contract"
+    },
+    {
+      "id": "MLX-MORPH-001",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_morphology_documented_golden"
+    },
+    {
+      "id": "MLX-MORPH-002",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_affixes_contractions_and_semantic_roles"
+    },
+    {
+      "id": "MLX-MORPH-003",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_apostrophe_then_hyphen_matches_reference"
+    },
+    {
+      "id": "MLX-MORPH-004",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_long_clitic_keeps_suffix_and_contraction_flags"
+    },
+    {
+      "id": "MLX-MORPH-005",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_token_capacity_is_not_successful_truncation"
+    },
+    {
+      "id": "MLX-MORPH-006",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_word_endings_at_input_byte_limit"
+    },
+    {
+      "id": "MLX-PARSE-001",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_parser_documented_golden"
+    },
+    {
+      "id": "MLX-PARSE-002",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_declarations_addressing_and_type_inference"
+    },
+    {
+      "id": "MLX-PARSE-003",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_control_flow_and_desugaring"
+    },
+    {
+      "id": "MLX-PARSE-004",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_functions_assembly_and_arguments"
+    },
+    {
+      "id": "MLX-PARSE-005",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_malformed_input_recovers"
+    },
+    {
+      "id": "MLX-PKG-001",
+      "criterion": "MLX-R17",
+      "test": "test_package.Packaging.test_macho_signature_format_and_native_process_status"
+    },
+    {
+      "id": "MLX-PKG-002",
+      "criterion": "MLX-R18",
+      "test": "test_package.Packaging.test_elf_format_and_loaded_entrypoint"
+    },
+    {
+      "id": "MLX-PKG-003",
+      "criterion": "MLX-R19",
+      "test": "test_package.Packaging.test_determinism_across_invocation_paths_without_tool_search_path"
+    },
+    {
+      "id": "MLX-PKG-004",
+      "criterion": "MLX-R20",
+      "test": "test_package.Packaging.test_capacity_and_page_boundaries"
+    },
+    {
+      "id": "MLX-PKG-005",
+      "criterion": "MLX-R19",
+      "test": "test_package.Packaging.test_rejected_input_emits_no_executable_prefix"
+    },
+    {
+      "id": "MLX-PKG-006",
+      "criterion": "MLX-R20",
+      "test": "test_package.Packaging.test_sha256_published_vectors_and_padding_boundaries"
+    },
+    {
+      "id": "MLX-PKG-007",
+      "criterion": "MLX-R20",
+      "test": "test_package.Packaging.test_corruption_is_detected_by_format_hashes_and_platform_verifier"
+    },
+    {
+      "id": "MLX-PKG-008",
+      "criterion": "MLX-R20",
+      "test": "test_package.Packaging.test_arithmetic_faults_do_not_become_normal_process_exit"
+    },
+    {
+      "id": "MLX-RAW-001",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_raw_documented_golden"
+    },
+    {
+      "id": "MLX-RAW-002",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_hex_value_overflow_and_leading_zeros"
+    },
+    {
+      "id": "MLX-RAW-003",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_numeric_boundaries_and_commas"
+    },
+    {
+      "id": "MLX-RAW-004",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_strings_comments_case_and_whitespace"
+    },
+    {
+      "id": "MLX-RAW-005",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_full_keyword_table"
+    },
+    {
+      "id": "MLX-REF-001",
+      "criterion": "MLX-R3",
+      "test": "test_native.NativeStages.test_upstream_reference_unit_tests"
+    },
+    {
+      "id": "MLX-REF-002",
+      "criterion": "MLX-R3",
+      "test": "test_native.NativeStages.test_reference_provenance"
+    },
+    {
+      "id": "MLX-STRESS-001",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_deterministic_mixed_token_corpus"
+    },
+    {
+      "id": "MLX-STRESS-002",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_long_input_and_nested_programs"
+    },
+    {
+      "id": "MLX-STRESS-003",
+      "criterion": "MLX-R2",
+      "test": "test_native.NativeStages.test_hex_expansion_at_input_limit"
+    }
+  ],
+  "toolchain": {
+    "host": {
+      "system": "Darwin",
+      "machine": "arm64",
+      "release": "27.3.0",
+      "macos": "27.3"
+    },
+    "sdk": {
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "version": "27.3"
+    },
+    "python": {
+      "path": "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+      "version": "3.15.3 (main, Dec  8 2026, 12:07:03) [Clang 21.0.0 (clang-2100.4.1.1)]"
+    },
+    "tools": {
+      "as": {
+        "invocation_path": "/usr/bin/as",
+        "path": "/usr/bin/as",
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.3.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+        "sha256": "0c2d1a7dffa9727e074befbde948a8bf517dbbf877c1b4f5ff8c068fe5c0914e"
+      },
+      "ld": {
+        "invocation_path": "/usr/bin/ld",
+        "path": "/usr/bin/ld",
+        "version": "@(#)PROGRAM:ld PROJECT:ld-27200\nBUILD 20:06:39 Nov 10 2026\nconfigured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main\nLTO support using: LLVM version 21.0.0 (static support for 30, runtime is 30)\nTAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)",
+        "sha256": "0c2d1a7dffa9727e074befbde948a8bf517dbbf877c1b4f5ff8c068fe5c0914e"
+      },
+      "clang": {
+        "invocation_path": "/usr/bin/clang",
+        "path": "/usr/bin/clang",
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.3.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+        "sha256": "0c2d1a7dffa9727e074befbde948a8bf517dbbf877c1b4f5ff8c068fe5c0914e"
+      },
+      "rustc": {
+        "invocation_path": "/opt/homebrew/bin/rustc",
+        "path": "/opt/homebrew/Cellar/rust/1.100.1/bin/rustc",
+        "version": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.7",
+        "sha256": "99d6f1e1b485700c5fa2e62ad4237541f1a4b6edfe56e2064f873b74cd986f0d"
+      },
+      "rustfmt": {
+        "invocation_path": "/opt/homebrew/bin/rustfmt",
+        "path": "/opt/homebrew/Cellar/rust/1.100.1/bin/rustfmt",
+        "version": "rustfmt 1.11.0",
+        "sha256": "7d891436c873d0f273cae8bcf3f967bfc1913fd5ff96de5af16b19ce2beca5e7"
+      }
+    }
+  },
+  "execution_environment": {
+    "qemu": "/opt/homebrew/Cellar/qemu/11.2.0/bin/qemu-system-x86_64",
+    "qemu_version": "version 11.2.0",
+    "qemu_security_review": "2026-12-15",
+    "qemu_minimum": "11.1.4"
+  },
+  "tests_run": 109,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "comparisons": 631,
+  "codegen_byte_comparisons": 150,
+  "codegen_executions": 150,
+  "packaging_comparisons": 36,
+  "packaging_executions": 36,
+  "sha256_vectors": 17,
+  "flow_ir_comparisons": 87,
+  "flow_byte_comparisons": 174,
+  "flow_executions": 174,
+  "flow_cli_executions": 4,
+  "memory_ir_comparisons": 103,
+  "memory_byte_comparisons": 206,
+  "memory_executions": 206,
+  "memory_cli_executions": 6,
+  "cli_comparisons": 18,
+  "cli_executions": 18,
+  "details": [],
+  "fingerprints_unchanged": true
+}

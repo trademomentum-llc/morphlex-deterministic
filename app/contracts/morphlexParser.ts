@@ -78,10 +78,17 @@ function locationAt(source: string, offset: number): Pick<MorphlexToken, "line" 
   return { line: lines.length, column: (lines.at(-1)?.length ?? 0) + 1 };
 }
 
-function categorize(lexeme: string, nextLexeme?: string): TokenCategory {
+function categorize(lexeme: string, nextLexeme?: string, previousLexeme?: string): TokenCategory {
   const word = lexeme.toLocaleLowerCase().replace(/[’]/g, "'");
   const nextWord = nextLexeme?.toLocaleLowerCase().replace(/[’]/g, "'");
+  const previousWord = previousLexeme?.toLocaleLowerCase().replace(/[’]/g, "'");
   if (/^[^\p{L}\p{N}]+$/u.test(word)) return "PUNCTUATION";
+  if (ACTIONS.has(word) && DELIVERABLES.has(word)) {
+    const actionPosition = !previousWord ||
+      /^[^\p{L}\p{N}]+$/u.test(previousWord) ||
+      ["and", "then", "please", "to", "you"].includes(previousWord);
+    return actionPosition ? "ACTION" : "DELIVERABLE";
+  }
   if (ACTIONS.has(word)) return "ACTION";
   if (DELIVERABLES.has(word)) return "DELIVERABLE";
   if (CONSTRAINT_WORDS.has(word) || (word === "do" && nextWord === "not")) return "CONSTRAINT";
@@ -100,7 +107,7 @@ export function tokenizeSpokenLanguage(source: string): MorphlexToken[] {
       id,
       lexeme,
       normalized: lexeme.toLocaleLowerCase().replace(/[’]/g, "'"),
-      category: categorize(lexeme, matches[id + 1]?.[0]),
+      category: categorize(lexeme, matches[id + 1]?.[0], matches[id - 1]?.[0]),
       startOffset,
       endOffset: startOffset + lexeme.length,
       ...locationAt(source, startOffset),
@@ -130,8 +137,9 @@ function splitClauses(source: string): MorphlexClause[] {
       const leading = part.length - part.trimStart().length;
       const cleaned = cleanSpokenClause(trimmed);
       let kind: ClauseKind = "context";
-      if (CONSTRAINT_START.test(normalizedTrimmed) || DEADLINE.test(normalizedTrimmed)) kind = "constraint";
+      if (CONSTRAINT_START.test(normalizedTrimmed)) kind = "constraint";
       else if (new RegExp(`^(?:${ACTION_PATTERN})\\b`, "i").test(cleaned)) kind = "action";
+      else if (DEADLINE.test(normalizedTrimmed)) kind = "constraint";
       else if (trimmed.includes("?")) kind = "question";
       clauses.push({
         id: clauses.length,

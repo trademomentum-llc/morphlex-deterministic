@@ -1,0 +1,26 @@
+{
+  "pr": "https://github.com/trademomentum-llc/morphlex-deterministic/pull/2",
+  "base": "02c67a136bdb4f4421bf42e137d1517ef8c5ac2c",
+  "head": "57056fbf962235e3dc0fb070dca290b44aecd091",
+  "tree": "cad2a39545b8ef0e7cf3085add5f9e27ebe0a126",
+  "github_commit_signatures_verified": 3,
+  "verification_guard_push_run": "e4da1722254d3918",
+  "npm_lint": "pass",
+  "typescript_forced_build": "pass",
+  "vitest": {
+    "passed": 8,
+    "skipped": 0,
+    "mysql": "8.4.9",
+    "integration_enabled": true
+  },
+  "npm_audit": {
+    "high": 0,
+    "critical": 0,
+    "moderate": 11,
+    "low": 1
+  },
+  "coverage_notes": [
+    "Semgrep has limited assembly and Rust coverage.",
+    "Browser smoke tests used the signed-out production app with temporary local credentials. Live OAuth and microphone access untested."
+  ]
+}
