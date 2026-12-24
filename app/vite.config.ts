@@ -17,7 +17,7 @@ export default defineConfig({
         return { server: { allowedHosts: ["3000.proxy.internal"] } };
       },
     },
-    devServer({ entry: "api/boot.ts", exclude: [/^\/(?!api\/).*$/] }),
+    devServer({ entry: "server/boot.ts", exclude: [/^\/(?!api\/).*$/] }),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["favicon.png", "favicon.ico", "apple-touch-icon.png", "morphlex-logo.webp"],

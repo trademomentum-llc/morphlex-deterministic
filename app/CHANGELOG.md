@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 — 2026-12-23
+
+### Vercel compatibility
+- Moved shared backend implementation from root `api/` to `server/` so Vercel no longer misinterprets internal modules as separate functions.
+- Added root `index.ts` as the supported Hono entry and `vercel.json` for the frontend output and SPA routing.
+- Preserved the standalone Node/Kimi path through `server/boot.ts` and `dist/boot.js`.
+- Added three serverless request regressions; parser and serverless suites now contain ten passing tests.
+- Verified the Vercel local runtime end to end in a real browser with no console errors or failed requests.
+
 ## 1.0.0 — 2026-12-07
 
 ### Product

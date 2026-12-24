@@ -26,6 +26,20 @@ npm start
 
 `npm run build` creates the frontend in `dist/public`, the PWA assets, and the production server at `dist/boot.js`. `npm start` serves the complete application.
 
+## Vercel deployment
+
+The repository includes `vercel.json` and a supported Hono entry at root `index.ts`. The shared backend lives in `server/`; there is intentionally no root `api/` directory for Vercel to split into separate functions. The original Node/Kimi startup path remains available through `server/boot.ts` and `dist/boot.js`.
+
+Push the repository and redeploy. No manual backend files need to be moved, and no Vercel build-settings override is required. Set the environment variables in Vercel Project Settings before using login or saved-library persistence:
+
+- `APP_ID`, `APP_SECRET`, and `DATABASE_URL`
+- `KIMI_AUTH_URL`, `KIMI_OPEN_URL`, and `OWNER_UNION_ID`
+- `VITE_APP_ID` and `VITE_KIMI_AUTH_URL`
+
+The OAuth provider must allow `https://YOUR_DEPLOYMENT_DOMAIN/api/oauth/callback`. Platform-issued Kimi credentials and database bindings are not portable secrets to copy into GitHub; configure authorized values for your own deployment. Public analysis uses the same serverless Hono application, while library and authentication behavior still requires valid environment configuration.
+
+Local Vercel verification is available with `npx vercel dev --local`.
+
 ## GitHub and self-hosting
 
 The GitHub archive contains the complete project, including dependencies, build output, and project documentation. Real `.env` credentials are excluded for safety; `ENVIRONMENT.example` contains blank placeholders only and is also ignored by Git.

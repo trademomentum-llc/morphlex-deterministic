@@ -48,7 +48,7 @@ People speak in corrections, preferences, filler, context, and boundaries; agent
 - Presenting the uploaded compiler/MMU materials as a working Morphlex implementation.
 
 ## Acceptance evidence
-- Seven deterministic parser regressions pass.
+- Seven deterministic parser regressions and three serverless Hono request regressions pass.
 - A real database integration test passes create, owner read, cross-user isolation, rejected cross-user delete, owner delete, and cleanup.
 - Production API checks pass valid analysis, telemetry recording, empty-input rejection, and unauthenticated private-route rejection.
 - Browser checks cover analysis, tabs, empty input, copy, export, speech-error fallback, save, search, expansion, deletion, and reload persistence.

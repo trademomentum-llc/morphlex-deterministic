@@ -11,7 +11,8 @@ The deterministic source of truth is `contracts/morphlexParser.ts`, with shared 
 - Drizzle ORM with MySQL/TiDB-compatible persistence.
 - Kimi OAuth for optional accounts; public analysis does not require login.
 - Browser Web Speech API for optional dictation, with typed input on the identical server path.
-- Production starts with `npm start` and serves `dist/public` through `api/boot.ts`.
+- Production starts with `npm start` and serves `dist/public` through `server/boot.ts`.
+- Vercel detects root `index.ts`, which exports the same Hono application from `server/app.ts`; shared backend code stays in `server/`, never root `api/`.
 
 ## Engineering rules
 - Preserve original lexemes and exact UTF-16 source offsets; never silently replace the transcript.
@@ -30,9 +31,9 @@ The deterministic source of truth is `contracts/morphlexParser.ts`, with shared 
 - `contracts/morphlex.ts`: token, clause, intent-frame, handoff, diagnostic, and example contracts.
 - `contracts/morphlexParser.ts`: deterministic tokenizer, clause segmentation, intent extraction, and diagnostics.
 - `contracts/morphlexParser.test.ts`: unit and regression coverage.
-- `api/morphlexRouter.ts`: public analysis and authenticated save/list/delete procedures.
-- `api/queries/savedAnalyses.ts`: ownership-scoped persistence operations.
-- `api/queries/savedAnalyses.integration.test.ts`: opt-in real-database CRUD and isolation test.
+- `server/morphlexRouter.ts`: public analysis and authenticated save/list/delete procedures.
+- `server/queries/savedAnalyses.ts`: ownership-scoped persistence operations.
+- `server/queries/savedAnalyses.integration.test.ts`: opt-in real-database CRUD and isolation test.
 - `db/schema.ts`: users, saved analyses, and anonymous run telemetry.
 - `src/components/ParserWorkbench.tsx`: spoken/text lab and all analysis states.
 - `src/pages/Home.tsx`: concept narrative and interactive pipeline.
@@ -40,4 +41,4 @@ The deterministic source of truth is `contracts/morphlexParser.ts`, with shared 
 - `src/index.css`: complete responsive editorial visual system.
 
 ## Verification duty
-Run `npx tsc -b --force`, `npm test`, and `npm run build` after changes. Run `RUN_DB_INTEGRATION=1 npm test` when database behavior changes. Verify the production server and browser flows at desktop and phone sizes. Update `REQUIREMENTS.md`, `DESIGN.md`, `TECHNICAL.md`, `CHANGELOG.md`, and `TODO.md` as decisions and evidence change; do not defer documentation.
+Run `npx tsc -b --force`, `npm test`, and `npm run build` after changes. Run `RUN_DB_INTEGRATION=1 npm test` when database behavior changes. Verify the production server and browser flows at desktop and ph
