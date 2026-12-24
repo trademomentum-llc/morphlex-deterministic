@@ -74,7 +74,7 @@ function SignalMap() {
       <div className="signal-map__top"><span>LIVE SEMANTIC PIPELINE</span><span className="signal-state"><i />{paused ? "MOTION PAUSED" : "SIGNAL OPEN"}</span></div>
       <div className="signal-scene-wrap">
         <Suspense fallback={<div className="morphlex-scene morphlex-scene--loading"><div className="scene-poster" aria-hidden="true"><i /><i /><i /><i /><span>M</span></div></div>}>
-          <MorphlexScene stage={active} paused={paused} rotationOffset={rotationOffset} />
+          <MorphlexScene stage={active} paused={paused} rotationOffset={rotationOffset} onRotationChange={setRotationOffset} />
         </Suspense>
         <div className="scene-stage-label" aria-hidden="true"><span>0{active + 1}</span>{stage.id.toUpperCase()}</div>
       </div>

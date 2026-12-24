@@ -78,6 +78,7 @@ button, a { transform-style: preserve-3d; }
   border-radius: 11px;
   background: var(--glass-surface);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .auth-button:hover { box-shadow: 0 3px 0 oklch(0.72 0.16 118); transform: translateY(-2px); }
 .menu-toggle { border-radius: 10px; }
@@ -112,7 +113,8 @@ button, a { transform-style: preserve-3d; }
 }
 .primary-link:hover { transform: translateY(-3px); box-shadow: 0 6px 0 oklch(0.72 0.16 118), 0 18px 38px oklch(0.975 0.17 118 / 0.16); }
 .primary-link:active { transform: translateY(2px); box-shadow: 0 1px 0 oklch(0.72 0.16 118); }
-.secondary-link { border-radius: 12px; background: var(--glass-surface); backdrop-filter: blur(12px); }
+.secondary-link { border-radius: 12px; background: var(--glass-surface); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); }
 
 .signal-map { grid-column: 7 / -1; }
 .signal-map__top { border-color: var(--glass-edge); background: oklch(0.145 0 0 / 0.2); }
@@ -187,6 +189,7 @@ button, a { transform-style: preserve-3d; }
   background: var(--glass-surface);
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   overflow: hidden;
 }
 .comparison-accent { background: oklch(0.82 0.14 155 / 0.075); }
@@ -198,7 +201,8 @@ button, a { transform-style: preserve-3d; }
     var(--surface-light);
 }
 .bridge-grid { border-radius: var(--radius-glass); box-shadow: 0 30px 80px oklch(0.2 0.015 120 / 0.14); overflow: hidden; }
-.agent-side { background: oklch(0.82 0.14 155 / 0.14); backdrop-filter: blur(20px); }
+.agent-side { background: oklch(0.82 0.14 155 / 0.14); backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); }
 .principles-list article { transition: transform 180ms ease-out; }
 .principles-list article:hover { transform: translateZ(18px); }
 .footer-cta h2 { text-shadow: 0 20px 60px oklch(0.05 0 0 / 0.42); }
@@ -222,9 +226,11 @@ button, a { transform-style: preserve-3d; }
   background: oklch(0.96 0.008 100 / 0.94);
   box-shadow: 0 40px 110px oklch(0.05 0 0 / 0.48), inset 0 1px 0 var(--glass-highlight);
   backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
   overflow: hidden;
 }
-.workbench__topbar { background: oklch(0.145 0 0 / 0.88); backdrop-filter: blur(18px); }
+.workbench__topbar { background: oklch(0.145 0 0 / 0.88); backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px); }
 .editor-pane { background: oklch(0.145 0 0 / 0.9); }
 .output-pane { background: oklch(0.96 0.008 100 / 0.96); }
 .run-button { border-radius: 10px; box-shadow: 0 3px 0 oklch(0.72 0.16 118); }
@@ -248,11 +254,13 @@ button, a { transform-style: preserve-3d; }
 .topology-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotateX(8deg); }
 .topology-lines line { stroke: oklch(0.82 0.14 155 / 0.19); stroke-width: .18; vector-effect: non-scaling-stroke; transition: stroke 180ms ease-out, stroke-width 180ms ease-out; }
 .topology-lines line.is-selected { stroke: var(--accent-primary); stroke-width: .42; }
-.topology-goal { position: absolute; top: 50%; left: 50%; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 176px; min-height: 118px; padding: 15px; border: 1px solid var(--glass-edge); border-radius: 18px; background: oklch(0.91 0.015 110 / 0.12); box-shadow: var(--glass-shadow); backdrop-filter: blur(18px); transform: translate(-50%, -50%) translateZ(46px); text-align: center; }
+.topology-goal { position: absolute; top: 50%; left: 50%; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 176px; min-height: 118px; padding: 15px; border: 1px solid var(--glass-edge); border-radius: 18px; background: oklch(0.91 0.015 110 / 0.12); box-shadow: var(--glass-shadow); backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px); transform: translate(-50%, -50%) translateZ(46px); text-align: center; }
 .topology-goal svg { margin-bottom: 7px; color: var(--accent-primary); }
 .topology-goal span { color: var(--accent-primary); font-family: var(--font-mono); font-size: 7px; letter-spacing: .1em; }
 .topology-goal strong { display: -webkit-box; margin-top: 8px; overflow: hidden; font-size: 12px; font-weight: 500; line-height: 1.35; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-.topology-node { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; max-width: 96px; padding: 6px 9px; border: 1px solid var(--glass-edge); border-radius: 10px; background: oklch(0.91 0.015 110 / 0.1); box-shadow: 0 8px 22px oklch(0.05 0 0 / 0.32), inset 0 1px 0 var(--glass-highlight); backdrop-filter: blur(10px); color: var(--text-primary); transform: translate(-50%, -50%) translateZ(var(--node-depth)); transition: border-color 160ms ease-out, background 160ms ease-out, box-shadow 160ms ease-out; }
+.topology-node { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; max-width: 96px; padding: 6px 9px; border: 1px solid var(--glass-edge); border-radius: 10px; background: oklch(0.91 0.015 110 / 0.1); box-shadow: 0 8px 22px oklch(0.05 0 0 / 0.32), inset 0 1px 0 var(--glass-highlight); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); color: var(--text-primary); transform: translate(-50%, -50%) translateZ(var(--node-depth)); transition: border-color 160ms ease-out, background 160ms ease-out, box-shadow 160ms ease-out; }
 .topology-node span { max-width: 100%; overflow: hidden; font-family: var(--font-mono); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .topology-node small { margin-top: 2px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 7px; }
 .topology-node:hover, .topology-node.is-selected { border-color: var(--accent-primary); background: oklch(0.975 0.17 118 / 0.17); box-shadow: 0 0 24px oklch(0.975 0.17 118 / 0.12); }
@@ -272,15 +280,19 @@ button, a { transform-style: preserve-3d; }
 .topology-inspector dd { margin: 0; font-family: var(--font-mono); font-size: 11px; }
 .topology-inspector .icon-text-button { flex: 0 0 auto; border: 1px solid var(--glass-edge); border-radius: 9px; }
 
-.library-state { border: 1px solid var(--glass-edge); border-radius: var(--radius-glass); background: var(--glass-surface); box-shadow: var(--glass-shadow); backdrop-filter: blur(22px); }
-.library-search { border: 1px solid var(--glass-edge); border-radius: 14px; background: var(--glass-surface); backdrop-filter: blur(16px); }
+.library-state { border: 1px solid var(--glass-edge); border-radius: var(--radius-glass); background: var(--glass-surface); box-shadow: var(--glass-shadow); backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px); }
+.library-search { border: 1px solid var(--glass-edge); border-radius: 14px; background: var(--glass-surface); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); }
 .saved-list { display: grid; gap: 12px; border: 0; }
 .saved-list-header { padding-inline: 18px; }
-.saved-item { border: 1px solid var(--glass-edge); border-radius: 18px; background: var(--glass-surface); box-shadow: 0 12px 34px oklch(0.05 0 0 / 0.2); backdrop-filter: blur(18px); overflow: hidden; }
+.saved-item { border: 1px solid var(--glass-edge); border-radius: 18px; background: var(--glass-surface); box-shadow: 0 12px 34px oklch(0.05 0 0 / 0.2); backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px); overflow: hidden; }
 .saved-item:last-child { border-bottom: 1px solid var(--glass-edge); }
 .saved-item__main:hover, .saved-item.is-expanded .saved-item__main { background: var(--glass-surface-strong); }
 .saved-item__detail { border-radius: 0 0 18px 18px; }
-.bg-card { border: 1px solid var(--glass-edge); border-radius: var(--radius-glass); background: var(--glass-surface-strong); box-shadow: var(--glass-shadow); backdrop-filter: blur(24px); }
+.bg-card { border: 1px solid var(--glass-edge); border-radius: var(--radius-glass); background: var(--glass-surface-strong); box-shadow: var(--glass-shadow); backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px); }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-panel, .site-header, .workbench, .library-state, .saved-item, .bg-card { background: var(--surface-raised); }
@@ -298,7 +310,8 @@ button, a { transform-style: preserve-3d; }
   :root { --radius-glass: 20px; }
   body::before { background-size: 40px 40px; }
   .site-header { top: 0; width: 100%; min-height: var(--header-height); margin: 0; border-width: 0 0 1px; border-radius: 0; }
-  .primary-nav { border: 1px solid var(--glass-edge); border-radius: 0 0 18px 18px; background: oklch(0.145 0 0 / 0.94); backdrop-filter: blur(20px); }
+  .primary-nav { border: 1px solid var(--glass-edge); border-radius: 0 0 18px 18px; background: oklch(0.145 0 0 / 0.94); backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); }
   .hero-copy, .signal-map { width: 100%; }
   .signal-scene-wrap { height: 350px; }
   .scene-stage-label span { font-size: 46px; }

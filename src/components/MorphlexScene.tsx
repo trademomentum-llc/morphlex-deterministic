@@ -12,6 +12,7 @@ type MorphlexSceneProps = {
   stage: number;
   paused: boolean;
   rotationOffset: number;
+  onRotationChange: (value: number) => void;
 };
 
 type SceneWindow = Window & {
@@ -100,7 +101,7 @@ function makeContactShadow() {  const canvas = document.createElement("canvas");
   return shadow;
 }
 
-export function MorphlexScene({ stage, paused, rotationOffset }: MorphlexSceneProps) {
+export function MorphlexScene({ stage, paused, rotationOffset, onRotationChange }: MorphlexSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef(stage);
   const pausedRef = useRef(paused);
@@ -298,6 +299,7 @@ export function MorphlexScene({ stage, paused, rotationOffset }: MorphlexScenePr
       pointer.y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
       if (pointer.dragging) {
         rotationRef.current += (event.clientX - pointer.dragX) * 0.008;
+        onRotationChange(rotationRef.current);
         pointer.dragX = event.clientX;
         pointer.dragY = event.clientY;
       }
@@ -432,7 +434,7 @@ export function MorphlexScene({ stage, paused, rotationOffset }: MorphlexScenePr
       delete sceneWindow.__seek;
       delete sceneWindow.__MORPHLEX_SCENE_STATS__;
     };
-  }, []);
+  }, [onRotationChange]);
 
   return (
     <div

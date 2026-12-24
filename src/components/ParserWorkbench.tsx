@@ -325,7 +325,7 @@ export function ParserWorkbench() {
                       <button type="button" className={tokenView === "list" ? "is-active" : ""} onClick={() => setTokenView("list")} aria-pressed={tokenView === "list"}><List size={15} />Exact list</button>
                     </div>
                     {tokenView === "topology" ? (
-                      <TokenTopology tokens={result.tokens} goal={result.frame.goal} />
+                      <TokenTopology key={result.normalizedTranscript} tokens={result.tokens} goal={result.frame.goal} />
                     ) : (
                       <div className="token-list">
                         <div className="token-list__header"><span>LOC</span><span>PRAGMATIC TYPE</span><span>LEXEME</span></div>

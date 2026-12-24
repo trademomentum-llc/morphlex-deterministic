@@ -42,6 +42,21 @@ describe("serverless Hono entry", () => {
     expect(stateCookie).toContain("Max-Age=600");
   });
 
+  it("uses the forwarded HTTPS origin for the OAuth callback", async () => {
+    const response = await app.request("http://internal:3000/api/oauth/start", {
+      headers: {
+        host: "internal:3000",
+        "x-forwarded-host": "preview.example.com",
+        "x-forwarded-proto": "https",
+      },
+    });
+
+    const location = new URL(response.headers.get("location")!);
+    expect(location.searchParams.get("redirect_uri")).toBe(
+      "https://preview.example.com/api/oauth/callback",
+    );
+  });
+
   it("rejects an OAuth callback without the browser's state cookie", async () => {
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Unexpected token exchange"));
     const state = Buffer.from("https://example.com/api/oauth/callback").toString("base64");

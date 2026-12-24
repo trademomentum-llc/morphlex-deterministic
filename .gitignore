@@ -12,6 +12,7 @@ dist
 dist-ssr
 .vercel
 *.local
+/.build/
 
 # Environment credentials and examples
 .env

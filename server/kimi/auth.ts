@@ -71,10 +71,25 @@ export async function authenticateRequest(headers: Headers) {
   return user;
 }
 
+function oauthRedirectUri(c: Context): string {
+  const url = new URL(Paths.oauthCallback, c.req.url);
+  const forwardedHost = c.req.header("x-forwarded-host")?.split(",")[0]?.trim();
+  const forwardedProtocol = c.req.header("x-forwarded-proto")?.split(",")[0]?.trim();
+  if (forwardedHost) {
+    const hostUrl = new URL(`http://${forwardedHost}`);
+    url.hostname = hostUrl.hostname;
+    url.port = hostUrl.port;
+  }
+  if (forwardedProtocol === "http" || forwardedProtocol === "https") {
+    url.protocol = `${forwardedProtocol}:`;
+  }
+  return url.toString();
+}
+
 export function createOAuthStartHandler() {
   return (c: Context) => {
     const state = crypto.randomUUID();
-    const redirectUri = new URL(Paths.oauthCallback, c.req.url).toString();
+    const redirectUri = oauthRedirectUri(c);
     const authorizationUrl = new URL(`${env.kimiAuthUrl}/api/oauth/authorize`);
     authorizationUrl.searchParams.set("client_id", env.appId);
     authorizationUrl.searchParams.set("redirect_uri", redirectUri);
@@ -118,7 +133,7 @@ export function createOAuthCallbackHandler() {
     deleteCookie(c, OAuth.stateCookieName, { path: "/" });
 
     try {
-      const redirectUri = new URL(Paths.oauthCallback, c.req.url).toString();
+      const redirectUri = oauthRedirectUri(c);
       const tokenResp = await exchangeAuthCode(code, redirectUri);
       const { userId } = await verifyAccessToken(tokenResp.access_token);
       const userProfile = await kimiUsers.getProfile(tokenResp.access_token);
