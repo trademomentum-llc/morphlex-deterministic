@@ -72,6 +72,17 @@ describe("server logger file sink", () => {
     expect(fs.statSync(logDir).mode & 0o777).toBe(0o700);
   });
 
+  it("recreates the log file when it is removed after initialization", async () => {
+    const { log } = await import("./logger");
+    log.info("first entry");
+    fs.unlinkSync(logFile);
+
+    log.info("replacement entry");
+
+    expect(fs.existsSync(logFile)).toBe(true);
+    expect(fs.readFileSync(logFile, "utf8")).toContain("replacement entry");
+  });
+
   it("still rotates a regular log file at the byte budget", async () => {
     fs.mkdirSync(logDir, { mode: 0o700 });
     fs.writeFileSync(logFile, "", { mode: 0o600 });

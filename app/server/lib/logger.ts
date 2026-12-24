@@ -94,7 +94,10 @@ function appendToFile(line: string): void {
   try {
     fd = fs.openSync(
       LOG_FILE,
-      fs.constants.O_WRONLY | fs.constants.O_APPEND | fs.constants.O_NOFOLLOW,
+      fs.constants.O_WRONLY |
+        fs.constants.O_APPEND |
+        fs.constants.O_CREAT |
+        fs.constants.O_NOFOLLOW,
       0o600
     );
     const stats = fs.fstatSync(fd);
