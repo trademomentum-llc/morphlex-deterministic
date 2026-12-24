@@ -1,0 +1,14 @@
+# Configure these names in Vercel Project Settings or a private .env file.
+# Never commit real credentials.
+
+APP_ID=
+APP_SECRET=
+VITE_APP_ID=
+DATABASE_URL=
+KIMI_AGENTGW_API_KEY=
+KIMI_AGENTGW_BASE_URL=
+KIMI_AUTH_URL=
+KIMI_OPEN_URL=
+KIMI_STORAGE_RESOURCE_ID=
+OWNER_UNION_ID=
+VITE_KIMI_AUTH_URL=
