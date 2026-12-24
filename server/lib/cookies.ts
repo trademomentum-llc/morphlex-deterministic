@@ -15,3 +15,10 @@ export function getSessionCookieOptions(headers: Headers): CookieOptions {
     secure: !localhost,
   };
 }
+
+export function getOAuthStateCookieOptions(headers: Headers): CookieOptions {
+  return {
+    ...getSessionCookieOptions(headers),
+    sameSite: "Lax",
+  };
+}
