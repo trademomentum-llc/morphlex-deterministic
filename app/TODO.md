@@ -14,9 +14,11 @@
 - [x] Remove critical/high dependency advisories without forced breaking toolchain changes.
 - [x] Update all required project documents to match the current product.
 - [x] Run the final clean-session production browser pass at 375, 430, 1024, and 1440px after the last rebuild.
+- [x] Move shared backend code to `server/`, add the Vercel Hono entry, and verify Vercel's local browser/API runtime.
 
 ## Future candidates
 - [ ] Expand spoken-rule coverage only behind a new grammar version with regression fixtures.
 - [ ] Add a real-account OAuth smoke test in an environment with authorized test credentials.
+- [ ] Run a production Vercel smoke test after configuring deployment environment variables and the OAuth callback domain.
 - [ ] Revisit remaining moderate upstream development/build advisories when compatible fixes are available; do not apply breaking downgrades solely to silence audit output.
 - [ ] Add user-visible saved-entry renaming if product research shows a need; preserve server ownership rules.

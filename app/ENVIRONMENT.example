@@ -1,5 +1,4 @@
-# Copy to .env and fill values only in your private runtime.
-# This template and all environment files are ignored by Git.
+# Configure these names in Vercel Project Settings or a private .env file.
 # Never commit real credentials.
 
 APP_ID=

@@ -4,7 +4,7 @@
 React 19, TypeScript, Vite, React Router, Hono, tRPC 11, SuperJSON, Drizzle ORM, MySQL/TiDB, Kimi OAuth, Web Speech API, Vitest, and vite-plugin-pwa. Space Grotesk and IBM Plex Mono are bundled locally through Fontsource.
 
 ## Production architecture
-1. `api/boot.ts` serves the Hono application, tRPC endpoints, OAuth callback, logging, and `dist/public` static assets.
+1. `server/app.ts` defines the Hono application, tRPC endpoints, OAuth callback, and logging. `server/boot.ts` adds `dist/public` static serving and the standalone Node listener. Root `index.ts` exports the same application for Vercel Functions.
 2. The lab calls `morphlex.analyze` with a 1–4,000 character source string.
 3. The server runs the deterministic analyzer and returns tokens, clauses, frame, handoff, diagnostics, statistics, duration, and telemetry status.
 4. Telemetry attempts an anonymous `parse_runs` insert. Telemetry failure does not block public analysis.
@@ -52,6 +52,13 @@ npm start
 ```
 
 The production build creates `dist/public` and bundles the server to `dist/boot.js`. The Dockerfile runs that server. Environment credentials remain server-side and are never printed or committed.
+
+## Verification log — 2026-12-23
+- Vercel compatibility relocation: ESLint and forced TypeScript checks passed; parser plus serverless suites passed 10/10 tests, with the opt-in database integration test separately skipped.
+- Production build passed from `server/boot.ts`, and the standalone Node server returned the frontend, direct `/lab` route, manifest, service worker, and signed-out session response correctly.
+- Vercel CLI 69.8.0 local runtime served the SPA and shared Hono API. Public analysis returned the expected handoff; private list returned 401; unknown API routes returned JSON 404.
+- Real browser verification against Vercel local runtime completed the custom lexer flow with zero console errors and zero failed requests.
+- Authenticated Vercel deployment requires production environment variables and an OAuth callback registered for the deployment domain; no public deployment was performed here.
 
 ## Verification log — 2026-12-07
 - ESLint: passed with no findings.
