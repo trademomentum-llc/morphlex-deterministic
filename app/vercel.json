@@ -4,6 +4,10 @@
   "outputDirectory": "dist/public",
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
+    {
       "source": "/((?!api/|@vite/|@react-refresh|src/|contracts/|node_modules/).*)",
       "destination": "/index.html"
     }
