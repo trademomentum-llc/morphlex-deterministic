@@ -58,8 +58,8 @@ describe("server logger file sink", () => {
     const { log } = await import("./logger");
     log.info("private entry");
 
-    expect(fs.statSync(logFile).mode & 0o777).toBe(0o600);
     expect(fs.readFileSync(logFile, "utf8")).toContain("private entry");
+    expect(fs.statSync(logFile).mode & 0o777).toBe(0o600);
   });
 
   it("removes group and other permissions from an existing log directory", async () => {
