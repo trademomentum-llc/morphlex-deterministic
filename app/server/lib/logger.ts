@@ -72,7 +72,13 @@ let dirReady = false;
 function ensureDir(): void {
   if (dirReady) return;
   try {
-    fs.mkdirSync(LOG_DIR, { recursive: true });
+    fs.mkdirSync(LOG_DIR, { recursive: true, mode: 0o700 });
+    try {
+      const fd = fs.openSync(LOG_FILE, "ax", 0o600);
+      fs.closeSync(fd);
+    } catch (e: any) {
+      if (!e || e.code !== "EEXIST") throw e;
+    }
     dirReady = true;
   } catch {
     // A read-only or missing /tmp must not crash the app; stdout still works.
